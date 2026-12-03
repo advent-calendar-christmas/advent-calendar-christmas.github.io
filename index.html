@@ -2972,8 +2972,8 @@
                 <span>${item.type} • ⏱ ${item.duration}</span>
               </div>
 
-              <div class="mt-2.5 flex items-center justify-between gap-1.5">
-                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer select-none">
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
+                <label class="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer select-none shrink-0">
                   <input
                     type="checkbox"
                     class="w-4 h-4 accent-green-700 rounded cursor-pointer"
@@ -2983,19 +2983,19 @@
                   <span>Watched</span>
                 </label>
 
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1">
                   <button
                     type="button"
                     onclick="swapMovie('${iso}', '${item.id}', this)"
                     title="Already saw this? Swap for a new pick"
-                    class="px-2 py-1 rounded-lg bg-slate-500/15 hover:bg-red-500/20 text-[var(--text-secondary)] hover:text-red-700 dark:hover:text-amber-300 border border-slate-400/30 text-[11px] font-bold transition cursor-pointer"
+                    class="px-2 py-1 rounded-lg bg-slate-500/15 hover:bg-red-500/20 text-[var(--text-secondary)] hover:text-red-700 dark:hover:text-amber-300 border border-slate-400/30 text-[10px] font-bold whitespace-nowrap transition cursor-pointer"
                   >
                     🔄 Seen it
                   </button>
                   <button
                     type="button"
                     onclick="toggleOverview('ov_${uid}', this)"
-                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                    class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold whitespace-nowrap transition cursor-pointer"
                   >
                     📖 Overview
                   </button>
