@@ -187,17 +187,7 @@
       border: 2px solid #fbbf24;
       padding: 10px 26px;
       border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       user-select: none;
-    }
-    .countdown-pill:hover {
-      transform: translateY(-2px) scale(1.02);
-      background: rgba(0, 0, 0, 0.48);
-      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
-    }
-    .countdown-pill:active {
-      transform: scale(0.98);
     }
 
     /* ==========================================================================
@@ -294,7 +284,7 @@
        ========================================================================== */
     .advent-day {
       position: relative;
-      min-height: 360px;
+      height: 410px;
       border-radius: 20px;
       background-color: var(--bg-surface);
       box-shadow: var(--card-shadow);
@@ -691,11 +681,19 @@
        DOOR INTERIOR & MEDIA CARDS
        ========================================================================== */
     .door-interior {
-      padding: 14px;
+      padding: 0 14px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       height: 100%;
+      overflow-y: auto;
+    }
+    .door-interior > div:first-child {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding-top: 14px;
+      background-color: var(--bg-surface);
     }
 
     .mini-media-card {
@@ -984,11 +982,93 @@
       max-height: 62vh;
     }
 
-    /* Date input theme compatibility */
-    input[type="date"] {
+    /* Full Catalog Mode Filter Pills */
+    .catalog-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .catalog-pill:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+    .catalog-pill.active {
+      background-color: #991b1b;
+      border-color: #991b1b;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(153, 27, 27, 0.25);
+    }
+    body.dark-mode .catalog-pill.active {
+      background-color: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    .catalog-media-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+    .catalog-media-card:hover {
+      transform: translateY(-2px);
+    }
+    .catalog-media-card.watched {
+      opacity: 0.6;
+    }
+
+    .az-btn {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .az-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+    .az-btn.active {
+      background-color: #991b1b;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+    body.dark-mode .az-btn.active {
+      background-color: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+    }
+    .series-episodes-list {
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    /* Date & Time input theme compatibility */
+    input[type="date"],
+    input[type="time"] {
       color-scheme: light;
     }
-    body.dark-mode input[type="date"] {
+    body.dark-mode input[type="date"],
+    body.dark-mode input[type="time"] {
       color-scheme: dark;
     }
   </style>
@@ -1018,20 +1098,14 @@
         Cozy up for your personalized holiday countdown
       </p>
 
-      <!-- Clickable Integer-Only Countdown Pill -->
+      <!-- Integer-Only Countdown Pill (Days in Light Mode / Nights in Dark Mode) -->
       <div class="mt-5 flex justify-center">
-        <button
-          type="button"
-          id="countdown-pill"
-          class="countdown-pill"
-          onclick="toggleCountdownLabel()"
-          title="Click to switch between Nights Until Christmas and Days Left Until Christmas"
-        >
+        <div id="countdown-pill" class="countdown-pill">
           <span id="countdown-number" class="text-4xl sm:text-5xl font-black text-amber-300 leading-none">--</span>
           <span id="countdown-label" class="text-left text-xs sm:text-sm font-bold uppercase tracking-wider text-white leading-tight">
-            Nights Until<br />Christmas
+            Days Left<br />Until Christmas
           </span>
-        </button>
+        </div>
       </div>
 
     </div>
@@ -1056,6 +1130,24 @@
       <span>🎵</span>
       <span>Christmas Songs</span>
     </button>
+    <button
+      type="button"
+      id="catalog-mode-btn"
+      onclick="toggleCatalogMode()"
+      class="px-4 py-2 rounded-full border-2 border-amber-500/60 bg-[var(--bg-surface)] text-sm font-bold shadow-sm hover:shadow transition cursor-pointer inline-flex items-center gap-1.5"
+    >
+      <span>📚</span>
+      <span>Browse Full Catalog</span>
+    </button>
+    <button
+      type="button"
+      id="reminder-modal-btn"
+      onclick="openReminderModal()"
+      class="px-4 py-2 rounded-full border-2 border-green-700/50 dark:border-green-400/50 bg-[var(--bg-surface)] text-sm font-bold shadow-sm hover:shadow transition cursor-pointer inline-flex items-center gap-1.5"
+    >
+      <span>🔔</span>
+      <span>Daily Reminder</span>
+    </button>
   </div>
 
   <!-- ========================================================================
@@ -1066,11 +1158,11 @@
       <!-- Quiz Step Progress Indicator Bar -->
       <div class="mb-6">
         <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-          <span id="quiz-step-label">Step 1 of 6</span>
-          <span id="quiz-step-percent">17%</span>
+          <span id="quiz-step-label">Step 1 of 7</span>
+          <span id="quiz-step-percent">14%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-gray-200/70 dark:bg-slate-700/70 overflow-hidden">
-          <div id="quiz-progress-fill" class="h-full bg-gradient-to-r from-red-700 via-amber-500 to-green-700 transition-all duration-300" style="width: 17%"></div>
+          <div id="quiz-progress-fill" class="h-full bg-gradient-to-r from-red-700 via-amber-500 to-green-700 transition-all duration-300" style="width: 14%"></div>
         </div>
       </div>
 
@@ -1096,7 +1188,14 @@
           />
         </div>
 
-        <div class="flex justify-end pt-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3">
+          <button
+            type="button"
+            onclick="openCatalogMode()"
+            class="px-4 py-2.5 rounded-xl border-2 border-amber-500/50 bg-[var(--bg-subtle)] hover:border-amber-500 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            📚 Don't pick for me — Browse Full Catalog
+          </button>
           <button type="button" onclick="goToQuizStep(2)"
                   class="px-6 py-3 rounded-xl bg-red-800 hover:bg-red-700 text-white font-semibold shadow-md transition">
             Next →
@@ -1352,6 +1451,99 @@
                   class="px-5 py-3 rounded-xl border-2 border-red-800/40 font-semibold hover:bg-red-800/10 transition">
             ← Back
           </button>
+          <button type="button" onclick="goToQuizStep(7)"
+                  class="px-6 py-3 rounded-xl bg-red-800 hover:bg-red-700 text-white font-semibold shadow-md transition">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 7: OPTIONAL DAILY REMINDER -->
+      <div class="quiz-step" data-step="7">
+        <h2 class="font-festive text-2xl sm:text-3xl font-bold mb-2">
+          Want a daily reminder so you don't forget to open your door?
+        </h2>
+        <p class="text-sm text-[var(--text-secondary)] mb-5">
+          Add a quick daily calendar alert with your Advent Calendar link inside—or skip and set it anytime later.
+        </p>
+
+        <div id="reminder-choice-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div class="option-card" data-value="yes">
+            <strong class="block text-base font-bold mb-1">🔔 Yes, remind me daily!</strong>
+            <span class="text-xs text-[var(--text-secondary)]">Pick a time and add it to Apple, Outlook, or Google Calendar</span>
+          </div>
+          <div class="option-card selected" data-value="no">
+            <strong class="block text-base font-bold mb-1">🙅‍♀️ No thanks, I'll remember</strong>
+            <span class="text-xs text-[var(--text-secondary)]">Skip for now (you can still set it anytime from the top bar)</span>
+          </div>
+        </div>
+
+        <!-- Expandable Reminder Setup Box -->
+        <div id="quiz-reminder-box" class="hidden mb-5 p-4 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-soft)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="quiz-reminder-hour" class="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+              What time should we remind you?
+            </label>
+            <div class="inline-flex rounded-lg bg-[var(--bg-surface)] border border-[var(--border-soft)] p-0.5 text-[11px] font-bold">
+              <button type="button" id="quiz-fmt-12h-btn" onclick="setReminderFormat('12h')" class="px-2 py-0.5 rounded-md transition cursor-pointer">12h</button>
+              <button type="button" id="quiz-fmt-24h-btn" onclick="setReminderFormat('24h')" class="px-2 py-0.5 rounded-md transition cursor-pointer">24h</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-3">
+            <select
+              id="quiz-reminder-hour"
+              onchange="onQuizReminderTimePartChange()"
+              aria-label="Reminder hour"
+              class="flex-1 px-3 py-2 rounded-xl border border-amber-600/40 bg-[var(--bg-surface)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+            ></select>
+            <span class="font-black text-lg text-[var(--text-secondary)]">:</span>
+            <select
+              id="quiz-reminder-minute"
+              onchange="onQuizReminderTimePartChange()"
+              aria-label="Reminder minute"
+              class="flex-1 px-3 py-2 rounded-xl border border-amber-600/40 bg-[var(--bg-surface)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+            ></select>
+            <select
+              id="quiz-reminder-ampm"
+              onchange="onQuizReminderTimePartChange()"
+              aria-label="AM or PM"
+              class="hidden px-3 py-2 rounded-xl border border-amber-600/40 bg-[var(--bg-surface)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+            >
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+
+          <div id="quiz-reminder-presets" class="grid grid-cols-4 gap-2 mb-3"></div>
+
+          <div id="quiz-reminder-summary" class="mb-3 px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] text-xs text-[var(--text-secondary)] font-medium"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="downloadReminderICS()"
+              class="py-2.5 px-3 rounded-xl bg-green-800 hover:bg-green-700 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer"
+            >
+              🍎 Apple / Outlook (.ics)
+            </button>
+            <button
+              type="button"
+              onclick="openGoogleCalendarReminder()"
+              class="py-2.5 px-3 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow transition cursor-pointer"
+            >
+              📅 Google Calendar
+            </button>
+          </div>
+
+          <p id="quiz-reminder-feedback" class="hidden mt-2.5 text-center text-xs font-bold text-green-700 dark:text-green-400"></p>
+        </div>
+
+        <div class="flex justify-between pt-3">
+          <button type="button" onclick="goToQuizStep(6)"
+                  class="px-5 py-3 rounded-xl border-2 border-red-800/40 font-semibold hover:bg-red-800/10 transition">
+            ← Back
+          </button>
           <button type="button" onclick="finishQuizAndGenerate()"
                   class="px-6 py-3 rounded-xl bg-green-800 hover:bg-green-700 text-white font-bold shadow-lg transition">
             ✨ Generate My Calendar
@@ -1445,6 +1637,127 @@
 
       <!-- 3D Advent Doors Grid -->
       <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- ======================================================================
+         STAGE 4: FULL CATALOG / PICK-YOUR-OWN BROWSE MODE
+         ====================================================================== -->
+    <!-- ======================================================================
+         STAGE 4: FULL CATALOG / PICK-YOUR-OWN BROWSE MODE
+         ====================================================================== -->
+    <section id="catalog-section" class="hidden max-w-7xl mx-auto mt-5">
+      <div class="surface-card rounded-2xl p-5 mb-6 flex flex-col gap-4">
+        <!-- Top Row: Title + Count + Quick Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-festive text-2xl sm:text-3xl font-extrabold">
+              📚 Full Holiday Catalog
+            </h2>
+            <p id="catalog-stats-text" class="text-xs sm:text-sm font-semibold text-[var(--text-secondary)] mt-0.5">
+              Showing 0 titles • 0 watched
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="openWatchedModal()"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold shadow transition cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <span>✅ Already Watched</span>
+              <span class="already-watched-badge px-1.5 py-0.5 rounded-full bg-black/20 text-xs leading-none">0</span>
+            </button>
+            <button
+              type="button"
+              onclick="exitCatalogMode()"
+              class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-700 text-white text-sm font-bold shadow transition cursor-pointer"
+            >
+              🎁 Advent Calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- Platform Filter Pills (All Uniform Circles) -->
+        <div id="catalog-platform-pills" class="flex flex-wrap items-center gap-2">
+          <button type="button" class="catalog-pill active" data-platform="all" onclick="setCatalogPlatform('all', this)">All Platforms</button>
+          <button type="button" class="catalog-pill" data-platform="Netflix" onclick="setCatalogPlatform('Netflix', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#e50914] shrink-0"></span>Netflix</button>
+          <button type="button" class="catalog-pill" data-platform="Prime Video" onclick="setCatalogPlatform('Prime Video', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#0284c7] shrink-0"></span>Prime Video</button>
+          <button type="button" class="catalog-pill" data-platform="Disney+" onclick="setCatalogPlatform('Disney+', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#1d4ed8] shrink-0"></span>Disney+</button>
+          <button type="button" class="catalog-pill" data-platform="TF1+" onclick="setCatalogPlatform('TF1+', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b] shrink-0"></span>TF1+</button>
+          <button type="button" class="catalog-pill" data-platform="M6+" onclick="setCatalogPlatform('M6+', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#ec4899] shrink-0"></span>M6+</button>
+          <button type="button" class="catalog-pill" data-platform="Local" onclick="setCatalogPlatform('Local', this)"><span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] shrink-0"></span>Local</button>
+        </div>
+
+        <!-- Search + Secondary Filters -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+          <div class="md:col-span-5">
+            <input
+              type="search"
+              id="catalog-search-input"
+              oninput="renderCatalogGrid()"
+              placeholder="🔍 Search titles, acronyms (tvd, himym), or platforms..."
+              class="w-full px-3.5 py-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+
+          <div class="md:col-span-2">
+            <select
+              id="catalog-vibe-select"
+              onchange="renderCatalogGrid()"
+              class="w-full px-3 py-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="all">✨ All Vibes</option>
+              <option value="romance">💖 Cozy Romance</option>
+              <option value="magic">🎅 Santa &amp; Magic</option>
+              <option value="sitcoms">📺 Comfort TV</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <select
+              id="catalog-type-select"
+              onchange="renderCatalogGrid()"
+              class="w-full px-3 py-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="all">🎬 All Types</option>
+              <option value="Movie">Movies</option>
+              <option value="TV Show">TV Shows</option>
+              <option value="Episode">Episodes</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-1">
+            <select
+              id="catalog-audio-select"
+              onchange="renderCatalogGrid()"
+              class="w-full px-2.5 py-2 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-subtle)] text-[var(--text-primary)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="all">🌍 Any</option>
+              <option value="vo">VO</option>
+              <option value="vf">VF</option>
+            </select>
+          </div>
+
+          <label class="md:col-span-2 inline-flex items-center justify-start md:justify-end gap-2 text-xs sm:text-sm font-semibold cursor-pointer select-none px-1">
+            <input
+              type="checkbox"
+              id="catalog-hide-watched"
+              onchange="renderCatalogGrid()"
+              class="w-4 h-4 accent-green-700 rounded cursor-pointer"
+            />
+            <span>Hide Watched</span>
+          </label>
+        </div>
+
+        <!-- A–Z Quick Jump Bar -->
+        <div id="catalog-az-bar" class="flex flex-wrap items-center gap-1 pt-2 border-t border-[var(--border-soft)]"></div>
+      </div>
+
+      <!-- Full Catalog Grid (Roomier 3-Column Layout) -->
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Show More / Show All Buttons -->
+      <div id="catalog-load-more" class="mt-6 flex justify-center gap-3"></div>
     </section>
   </main>
 
@@ -1610,8 +1923,96 @@
       </div>
 
       <div id="watched-modal-list" class="watched-list flex flex-col gap-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DAILY REMINDER TIME-PICKER MODAL
+       ======================================================================== -->
+  <div id="reminder-overlay" class="music-modal-overlay" onclick="closeReminderModal(event)" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+    <div class="music-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="reminder-modal-title" class="font-festive text-2xl font-extrabold">
+          🔔 Daily Door Reminder
+        </h3>
+        <button
+          type="button"
+          onclick="closeReminderModal()"
+          aria-label="Close daily reminder modal"
+          class="w-8 h-8 rounded-full flex items-center justify-center text-lg font-bold text-[var(--text-secondary)] hover:bg-red-800/10 hover:text-red-700 dark:hover:text-amber-400 transition cursor-pointer"
+        >
+          &times;
+        </button>
       </div>
-    </div> 
+
+      <p class="text-xs sm:text-sm text-[var(--text-secondary)] mb-4">
+        Pick the time you want your phone or computer to remind you to open today's door—with your clickable calendar link inside.
+      </p>
+
+      <!-- Label + 12h / 24h Format Switcher -->
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <label for="reminder-hour-select" class="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+          What time should we remind you?
+        </label>
+        <div class="inline-flex rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-soft)] p-0.5 text-[11px] font-bold">
+          <button type="button" id="fmt-12h-btn" onclick="setReminderFormat('12h')" class="px-2 py-0.5 rounded-md transition cursor-pointer">12h</button>
+          <button type="button" id="fmt-24h-btn" onclick="setReminderFormat('24h')" class="px-2 py-0.5 rounded-md transition cursor-pointer">24h</button>
+        </div>
+      </div>
+
+      <!-- Format-Synced Time Picker -->
+      <div class="flex items-center gap-2 mb-3">
+        <select
+          id="reminder-hour-select"
+          onchange="onReminderTimePartChange()"
+          aria-label="Reminder hour"
+          class="flex-1 px-3 py-2.5 rounded-xl border border-amber-600/40 bg-[var(--bg-subtle)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+        ></select>
+        <span class="font-black text-lg text-[var(--text-secondary)]">:</span>
+        <select
+          id="reminder-minute-select"
+          onchange="onReminderTimePartChange()"
+          aria-label="Reminder minute"
+          class="flex-1 px-3 py-2.5 rounded-xl border border-amber-600/40 bg-[var(--bg-subtle)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+        ></select>
+        <select
+          id="reminder-ampm-select"
+          onchange="onReminderTimePartChange()"
+          aria-label="AM or PM"
+          class="hidden px-3 py-2.5 rounded-xl border border-amber-600/40 bg-[var(--bg-subtle)] text-[var(--text-primary)] text-base font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+        >
+          <option value="AM">AM</option>
+          <option value="PM">PM</option>
+        </select>
+      </div>
+
+      <!-- Quick Time Presets (Auto-formatted to 12h or 24h) -->
+      <div id="reminder-presets" class="grid grid-cols-4 gap-2 mb-4"></div>
+
+      <!-- Dynamic Date Range Preview -->
+      <div id="reminder-range-summary" class="mb-4 px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] text-xs text-[var(--text-secondary)] font-medium"></div>
+
+      <!-- Export Actions -->
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          onclick="downloadReminderICS()"
+          class="w-full py-2.5 px-4 rounded-xl bg-green-800 hover:bg-green-700 text-white text-sm font-bold shadow transition cursor-pointer"
+        >
+          🍎 Add to Apple / Outlook Calendar (.ics)
+        </button>
+        <button
+          type="button"
+          onclick="openGoogleCalendarReminder()"
+          class="w-full py-2.5 px-4 rounded-xl bg-red-800 hover:bg-red-700 text-white text-sm font-bold shadow transition cursor-pointer"
+        >
+          📅 Add to Google Calendar
+        </button>
+      </div>
+
+      <p id="reminder-feedback" class="hidden mt-3 text-center text-xs font-bold text-green-700 dark:text-green-400"></p>
+    </div>
+  </div>
 
   <!-- ========================================================================
        APPLICATION SCRIPT
@@ -1621,6 +2022,8 @@
     /* ========================================================================
        STORAGE KEYS & GLOBAL STATE
        ======================================================================== */
+    const APP_CODE_VERSION = "2026-12-03-v1";
+
     const STORAGE_KEYS = {
       PREFS: "xmas_advent_prefs_v2",
       SCHEDULE: "xmas_advent_schedule_v2",
@@ -1631,7 +2034,11 @@
       KNOWN_CATALOG: "xmas_advent_known_catalog_v1",
       DISMISSED: "xmas_advent_dismissed_v1",
       PAST_SEASONS: "xmas_advent_past_seasons_v1",
-      SEASON_SEEN: "xmas_advent_season_seen_v1"
+      SEASON_SEEN: "xmas_advent_season_seen_v1",
+      CODE_VERSION: "xmas_advent_code_version_v1",
+      VIEW_MODE: "xmas_advent_view_mode_v1",
+      REMINDER_TIME: "xmas_advent_reminder_time_v1",
+      REMINDER_FORMAT: "xmas_advent_reminder_format_v1"
     };
 
     const defaultPrefs = {
@@ -1643,7 +2050,8 @@
       duration: "any",
       language: "any",
       pacing: "2",
-      platforms: ["Netflix", "Disney+", "Prime Video", "TF1+", "M6+", "Local"]
+      platforms: ["Netflix", "Disney+", "Prime Video", "TF1+", "M6+", "Local"],
+      wantReminder: "no"
     };
 
     let prefs = loadJSON(STORAGE_KEYS.PREFS, null) || { ...defaultPrefs };
@@ -1804,27 +2212,23 @@
 
       numEl.textContent = exactNights;
 
+      const isDark = document.body.classList.contains("dark-mode");
+
       if (exactNights === 0) {
         labelEl.innerHTML = "Merry Christmas! 🎄";
-      } else if (countdownMode === "nights") {
+      } else if (isDark) {
         labelEl.innerHTML = exactNights === 1
-          ? "Night Until<br />Christmas"
-          : "Nights Until<br />Christmas";
+          ? "Night Left<br />Until Christmas"
+          : "Nights Left<br />Until Christmas";
       } else {
         labelEl.innerHTML = exactNights === 1
-          ? "Day Left Until<br />Christmas"
-          : "Days Left Until<br />Christmas";
+          ? "Day Left<br />Until Christmas"
+          : "Days Left<br />Until Christmas";
       }
     }
 
-    function toggleCountdownLabel() {
-      countdownMode = countdownMode === "nights" ? "days" : "nights";
-      localStorage.setItem(STORAGE_KEYS.COUNTDOWN_MODE, countdownMode);
-      updateCountdownPill();
-    }
-
     /* ========================================================================
-       2. THEME TOGGLE (CHRISTMAS EVE MODE)
+2. THEME TOGGLE (CHRISTMAS EVE MODE)
        ======================================================================== */
     function initTheme() {
       const isDark = localStorage.getItem(STORAGE_KEYS.DARK_MODE) === "true";
@@ -1838,6 +2242,7 @@
       const isDark = document.body.classList.toggle("dark-mode");
       localStorage.setItem(STORAGE_KEYS.DARK_MODE, String(isDark));
       syncThemeButtonText();
+      updateCountdownPill();
     }
 
     function syncThemeButtonText() {
@@ -2052,6 +2457,21 @@
       // Step 5: Pacing
       bindSingleSelect("#pacing-options", "pacing");
 
+      // Step 7: Optional Daily Reminder
+      const remCards = document.querySelectorAll("#reminder-choice-options .option-card");
+      remCards.forEach(card => {
+        card.classList.toggle("selected", card.dataset.value === (prefs.wantReminder || "no"));
+        card.addEventListener("click", () => {
+          remCards.forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          prefs.wantReminder = card.dataset.value;
+          document.getElementById("quiz-reminder-box")?.classList.toggle("hidden", prefs.wantReminder !== "yes");
+          if (prefs.wantReminder === "yes") {
+            syncReminderTimeUI();
+          }
+        });
+      });
+
       // Step 6: Platforms (Local permanently locked ON)
       document.querySelectorAll("#platform-options .option-card").forEach(card => {
         const plat = card.dataset.platform;
@@ -2082,10 +2502,46 @@
       });
     }
 
+    function getPreservedDoors() {
+      if (!Array.isArray(savedSchedule) || savedSchedule.length === 0) return [];
+      const today = getTodayMidnight();
+      const preserved = [];
+
+      for (const entry of savedSchedule) {
+        const d = parseLocalDate(entry.iso);
+        const isPast = d < today;
+        const isOpenedToday =
+          d.getTime() === today.getTime() &&
+          (Boolean(entry.openedOnce) ||
+            Boolean(openDoorsMap[entry.iso]) ||
+            entry.ids.some(id => Boolean(watchedMap[id])));
+
+        if (isPast || isOpenedToday) {
+          preserved.push(entry);
+        } else {
+          break;
+        }
+      }
+      return preserved;
+    }
+
+    function cancelEditPreferences() {
+      document.getElementById("quiz-section").classList.add("hidden");
+      document.getElementById("calendar-section").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function goToQuizStep(stepNum) {
-      // Refresh end-date options dynamically when entering Step 2
+      const isMidSeasonEdit = getPreservedDoors().length > 0;
+
+      // If editing an already-started calendar, clicking Back on Step 2 returns to the calendar
+      if (stepNum === 1 && isMidSeasonEdit) {
+        cancelEditPreferences();
+        return;
+      }
+
       if (stepNum === 2) {
-        if (prefs.startMode === "custom") {
+        if (prefs.startMode === "custom" && !isMidSeasonEdit) {
           prefs.customStart = document.getElementById("custom-start-input").value;
         }
         populateEndDateOptions();
@@ -2098,8 +2554,18 @@
         step.classList.toggle("active", Number(step.dataset.step) === stepNum);
       });
 
-      const pct = Math.round((stepNum / 6) * 100);
-      document.getElementById("quiz-step-label").textContent = `Step ${stepNum} of 6`;
+      if (stepNum === 7) {
+        reminderTimeValue = localStorage.getItem(STORAGE_KEYS.REMINDER_TIME) || reminderTimeValue || "19:00";
+        reminderTimeFormat = detectDefaultTimeFormat();
+        document.getElementById("quiz-reminder-box")?.classList.toggle("hidden", prefs.wantReminder !== "yes");
+        document.getElementById("quiz-reminder-feedback")?.classList.add("hidden");
+        syncReminderTimeUI();
+      }
+
+      const pct = Math.round((stepNum / 7) * 100);
+      document.getElementById("quiz-step-label").textContent = isMidSeasonEdit
+        ? `Updating Remaining Doors • Step ${stepNum} of 7`
+        : `Step ${stepNum} of 7`;
       document.getElementById("quiz-step-percent").textContent = `${pct}%`;
       document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
     }
@@ -2108,8 +2574,20 @@
       document.getElementById("calendar-section").classList.add("hidden");
       document.getElementById("loading-section").classList.add("hidden");
       document.getElementById("quiz-section").classList.remove("hidden");
+
+      const isMidSeasonEdit = getPreservedDoors().length > 0;
+      const step2BackBtn = document.querySelector('.quiz-step[data-step="2"] button[onclick="goToQuizStep(1)"]');
+      const submitBtn = document.querySelector('button[onclick="finishQuizAndGenerate()"]');
+
+      if (step2BackBtn) {
+        step2BackBtn.textContent = isMidSeasonEdit ? "← Back to Calendar" : "← Back";
+      }
+      if (submitBtn) {
+        submitBtn.textContent = isMidSeasonEdit ? "✨ Update Remaining Doors" : "✨ Generate My Calendar";
+      }
+
       populateStartDateOptions();
-      goToQuizStep(1);
+      goToQuizStep(isMidSeasonEdit ? 2 : 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2160,6 +2638,7 @@
         saveJSON(STORAGE_KEYS.SCHEDULE, savedSchedule);
         knownCatalogSet = new Set(CATALOG.map(item => item.id));
         saveJSON(STORAGE_KEYS.KNOWN_CATALOG, [...knownCatalogSet]);
+        localStorage.setItem(STORAGE_KEYS.CODE_VERSION, APP_CODE_VERSION);
         loader.classList.add("hidden");
         renderCalendar(savedSchedule);
         document.getElementById("calendar-section").classList.remove("hidden");
@@ -2191,21 +2670,54 @@
      * and guarantees NO title ever appears twice anywhere in the calendar.
      */
     function buildUniqueSchedule() {
-      const startDate = resolveStartDate();
-      const endDate = resolveEndDate(startDate);
+      const preservedDoors = getPreservedDoors();
+      const preservedIds = new Set(preservedDoors.flatMap(d => d.ids));
 
-      // Build ordered list of dates (cap at 90 days for sanity)
+      let startDate;
+      if (preservedDoors.length > 0) {
+        const lastPreserved = parseLocalDate(preservedDoors[preservedDoors.length - 1].iso);
+        startDate = new Date(lastPreserved.getFullYear(), lastPreserved.getMonth(), lastPreserved.getDate() + 1);
+      } else {
+        startDate = resolveStartDate();
+      }
+
+      const firstDate = preservedDoors.length > 0
+        ? parseLocalDate(preservedDoors[0].iso)
+        : startDate;
+
+      let endDate;
+      if (prefs.endMode === "custom") {
+        const val = document.getElementById("custom-end-input").value || prefs.customEnd;
+        endDate = val ? parseLocalDate(val) : getEndPresetDate("dec25", firstDate);
+      } else {
+        endDate = getEndPresetDate(prefs.endMode, firstDate);
+      }
+
+      if (preservedDoors.length === 0 && endDate < startDate) {
+        endDate = startDate;
+      }
+
+      // Build ordered list of remaining dates to populate (cap total calendar at 90 days)
       const dates = [];
       const cursor = new Date(startDate.getTime());
-      while (cursor <= endDate && dates.length < 90) {
+      while (cursor <= endDate && preservedDoors.length + dates.length < 90) {
         dates.push(new Date(cursor.getTime()));
         cursor.setDate(cursor.getDate() + 1);
       }
 
-      // 1. Deduplicate catalog by normalized title & filter by active platforms (Local always on)
+      if (dates.length === 0) {
+        return preservedDoors;
+      }
+
+      // 1. Deduplicate catalog, filter by active platforms, and exclude anything already in preserved doors
       const activePlats = new Set([...prefs.platforms, "Local"]);
-      const seenNormalized = new Set();
+      const seenNormalized = new Set(
+        [...preservedIds]
+          .map(id => CATALOG_BY_ID[id]?.title.trim().toLowerCase())
+          .filter(Boolean)
+      );
       const platformPool = CATALOG.filter(item => {
+        if (preservedIds.has(item.id)) return false;
         if (!activePlats.has(item.platform)) return false;
         const norm = item.title.trim().toLowerCase();
         if (seenNormalized.has(norm)) return false;
@@ -2274,13 +2786,13 @@
         }
 
         schedule.push({
-          doorNum: idx + 1,
+          doorNum: preservedDoors.length + idx + 1,
           iso,
           ids: dayTitleIds
         });
       });
 
-      return schedule;
+      return [...preservedDoors, ...schedule];
     }
 
     /* ========================================================================
@@ -2529,6 +3041,12 @@
       openDoorsMap[iso] = true;
       saveJSON(STORAGE_KEYS.OPEN_DOORS, openDoorsMap);
 
+      const entry = savedSchedule?.find(d => d.iso === iso);
+      if (entry && !entry.openedOnce) {
+        entry.openedOnce = true;
+        saveJSON(STORAGE_KEYS.SCHEDULE, savedSchedule);
+      }
+
       if (window.confetti) {
         confetti({
           particleCount: 50,
@@ -2595,19 +3113,34 @@
       updateProgressBar();
     }
 
-    // 2) Inject newly added catalog.js shows into unopened future doors
-    function syncNewCatalogItemsIntoUnopenedDoors() {
+    // 2) Automatically refresh closed/unopened doors when code changes or new catalog.js shows are added
+    function syncClosedDoorsOnUpdate() {
       if (!Array.isArray(savedSchedule) || savedSchedule.length === 0) return;
 
-      // First run for an existing calendar: record current catalog without altering doors
+      const savedVersion = localStorage.getItem(STORAGE_KEYS.CODE_VERSION);
+      const codeChanged = savedVersion !== APP_CODE_VERSION;
+
+      // A) If you bumped APP_CODE_VERSION after changing code/catalog rules,
+      // rebuild ONLY the remaining unopened doors while keeping past & opened doors intact
+      if (codeChanged) {
+        savedSchedule = buildUniqueSchedule();
+        saveJSON(STORAGE_KEYS.SCHEDULE, savedSchedule);
+        knownCatalogSet = new Set(CATALOG.map(item => item.id));
+        saveJSON(STORAGE_KEYS.KNOWN_CATALOG, [...knownCatalogSet]);
+        localStorage.setItem(STORAGE_KEYS.CODE_VERSION, APP_CODE_VERSION);
+        return;
+      }
+
+      // First run for an existing calendar: snapshot current catalog without altering doors
       if (knownCatalogSet.size === 0) {
         knownCatalogSet = new Set(CATALOG.map(item => item.id));
         saveJSON(STORAGE_KEYS.KNOWN_CATALOG, [...knownCatalogSet]);
         return;
       }
 
-      const today = getTodayMidnight();
-      const futureDoors = savedSchedule.filter(entry => parseLocalDate(entry.iso) > today);
+      // B) Inject newly added catalog.js titles into ANY unopened door (today if still closed + future doors)
+      const preservedIsos = new Set(getPreservedDoors().map(d => d.iso));
+      const unopenedDoors = savedSchedule.filter(entry => !preservedIsos.has(entry.iso));
       const scheduledIds = new Set(savedSchedule.flatMap(d => d.ids));
       const activePlats = new Set([...prefs.platforms, "Local"]);
 
@@ -2621,12 +3154,12 @@
         matchesLanguage(item, prefs.language)
       );
 
-      if (eligibleNew.length > 0 && futureDoors.length > 0) {
+      if (eligibleNew.length > 0 && unopenedDoors.length > 0) {
         const justInjected = new Set();
         let changed = false;
 
         shuffle(eligibleNew).forEach(newItem => {
-          const validDoors = shuffle(futureDoors).filter(door => {
+          const validDoors = shuffle(unopenedDoors).filter(door => {
             const mmdd = formatMonthDayKey(parseLocalDate(door.iso));
             const avoidsConflict = !newItem.avoidDates || !newItem.avoidDates.includes(mmdd);
             const hasReplaceableSlot = door.ids.some(id => !justInjected.has(id));
@@ -2650,7 +3183,7 @@
         }
       }
 
-      // Mark all current catalog items as known so they aren't re-injected on refresh
+      // Mark all current catalog IDs as known so they aren't re-injected on reload
       knownCatalogSet = new Set(CATALOG.map(item => item.id));
       saveJSON(STORAGE_KEYS.KNOWN_CATALOG, [...knownCatalogSet]);
     }
@@ -2711,6 +3244,322 @@
       }
     }
 
+    const REMINDER_PRESETS = ["17:00", "19:00", "20:30", "21:30"];
+    let reminderTimeValue = "19:00";
+    let reminderTimeFormat = "24h";
+
+    function detectDefaultTimeFormat() {
+      const saved = localStorage.getItem(STORAGE_KEYS.REMINDER_FORMAT);
+      if (saved === "12h" || saved === "24h") return saved;
+      try {
+        return new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12 ? "12h" : "24h";
+      } catch (e) {
+        return "24h";
+      }
+    }
+
+    function formatReminderTime(timeVal, format = reminderTimeFormat) {
+      const [hh, mm] = timeVal.split(":").map(Number);
+      const pad = (n) => String(n).padStart(2, "0");
+      if (format === "24h") return `${pad(hh)}:${pad(mm)}`;
+      const period = hh >= 12 ? "PM" : "AM";
+      const h12 = hh % 12 || 12;
+      return `${h12}:${pad(mm)} ${period}`;
+    }
+
+    function populateTimeControls(prefix) {
+      const hourSel = document.getElementById(`${prefix}hour`);
+      const minSel = document.getElementById(`${prefix}minute`);
+      const ampmSel = document.getElementById(`${prefix}ampm`);
+      const btn12 = document.getElementById(`${prefix}fmt-12h-btn`);
+      const btn24 = document.getElementById(`${prefix}fmt-24h-btn`);
+      const presetsEl = document.getElementById(`${prefix}presets`);
+      if (!hourSel || !minSel || !ampmSel) return;
+
+      const [hh, mm] = reminderTimeValue.split(":").map(Number);
+      const pad = (n) => String(n).padStart(2, "0");
+
+      const activeCls = "px-2 py-0.5 rounded-md transition cursor-pointer bg-red-800 dark:bg-amber-500 text-white dark:text-slate-900";
+      const inactiveCls = "px-2 py-0.5 rounded-md transition cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]";
+      if (btn12) btn12.className = reminderTimeFormat === "12h" ? activeCls : inactiveCls;
+      if (btn24) btn24.className = reminderTimeFormat === "24h" ? activeCls : inactiveCls;
+
+      if (reminderTimeFormat === "24h") {
+        hourSel.innerHTML = Array.from({ length: 24 }, (_, h) =>
+          `<option value="${h}">${pad(h)}</option>`
+        ).join("");
+        hourSel.value = String(hh);
+        ampmSel.classList.add("hidden");
+      } else {
+        hourSel.innerHTML = Array.from({ length: 12 }, (_, i) => {
+          const h = i + 1;
+          return `<option value="${h}">${h}</option>`;
+        }).join("");
+        hourSel.value = String(hh % 12 || 12);
+        ampmSel.value = hh >= 12 ? "PM" : "AM";
+        ampmSel.classList.remove("hidden");
+      }
+
+      if (minSel.options.length === 0) {
+        minSel.innerHTML = Array.from({ length: 60 }, (_, m) =>
+          `<option value="${m}">${pad(m)}</option>`
+        ).join("");
+      }
+      minSel.value = String(mm);
+
+      if (presetsEl) {
+        presetsEl.innerHTML = REMINDER_PRESETS.map(t => {
+          const isSelected = t === reminderTimeValue;
+          const borderCls = isSelected
+            ? "border-red-800 dark:border-amber-400 bg-red-800/10 dark:bg-amber-500/15"
+            : "border-[var(--border-soft)] bg-[var(--bg-surface)] hover:border-amber-500";
+          return `
+            <button type="button" onclick="setReminderPreset('${t}')" class="px-2 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${borderCls}">
+              ${formatReminderTime(t)}
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function syncReminderTimeUI() {
+      // Sync modal picker
+      const modalHour = document.getElementById("reminder-hour-select");
+      const modalMin = document.getElementById("reminder-minute-select");
+      const modalAmpm = document.getElementById("reminder-ampm-select");
+      if (modalHour && modalMin && modalAmpm) {
+        const [hh, mm] = reminderTimeValue.split(":").map(Number);
+        const pad = (n) => String(n).padStart(2, "0");
+        const activeCls = "px-2 py-0.5 rounded-md transition cursor-pointer bg-red-800 dark:bg-amber-500 text-white dark:text-slate-900";
+        const inactiveCls = "px-2 py-0.5 rounded-md transition cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]";
+        const b12 = document.getElementById("fmt-12h-btn");
+        const b24 = document.getElementById("fmt-24h-btn");
+        if (b12) b12.className = reminderTimeFormat === "12h" ? activeCls : inactiveCls;
+        if (b24) b24.className = reminderTimeFormat === "24h" ? activeCls : inactiveCls;
+
+        if (reminderTimeFormat === "24h") {
+          modalHour.innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}">${pad(h)}</option>`).join("");
+          modalHour.value = String(hh);
+          modalAmpm.classList.add("hidden");
+        } else {
+          modalHour.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+          modalHour.value = String(hh % 12 || 12);
+          modalAmpm.value = hh >= 12 ? "PM" : "AM";
+          modalAmpm.classList.remove("hidden");
+        }
+        if (modalMin.options.length === 0) {
+          modalMin.innerHTML = Array.from({ length: 60 }, (_, m) => `<option value="${m}">${pad(m)}</option>`).join("");
+        }
+        modalMin.value = String(mm);
+
+        const modalPresets = document.getElementById("reminder-presets");
+        if (modalPresets) {
+          modalPresets.innerHTML = REMINDER_PRESETS.map(t => {
+            const isSelected = t === reminderTimeValue;
+            const borderCls = isSelected
+              ? "border-red-800 dark:border-amber-400 bg-red-800/10 dark:bg-amber-500/15"
+              : "border-[var(--border-soft)] bg-[var(--bg-subtle)] hover:border-amber-500";
+            return `
+              <button type="button" onclick="setReminderPreset('${t}')" class="px-2 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer ${borderCls}">
+                ${formatReminderTime(t)}
+              </button>
+            `;
+          }).join("");
+        }
+      }
+
+      // Sync Step 7 quiz picker
+      populateTimeControls("quiz-reminder-");
+      const q12 = document.getElementById("quiz-fmt-12h-btn");
+      const q24 = document.getElementById("quiz-fmt-24h-btn");
+      const activeCls = "px-2 py-0.5 rounded-md transition cursor-pointer bg-red-800 dark:bg-amber-500 text-white dark:text-slate-900";
+      const inactiveCls = "px-2 py-0.5 rounded-md transition cursor-pointer text-[var(--text-secondary)] hover:text-[var(--text-primary)]";
+      if (q12) q12.className = reminderTimeFormat === "12h" ? activeCls : inactiveCls;
+      if (q24) q24.className = reminderTimeFormat === "24h" ? activeCls : inactiveCls;
+
+      updateReminderSummary();
+    }
+
+    function setReminderFormat(fmt) {
+      reminderTimeFormat = fmt;
+      localStorage.setItem(STORAGE_KEYS.REMINDER_FORMAT, fmt);
+      syncReminderTimeUI();
+    }
+
+    function applyTimeFromSelects(hourId, minId, ampmId) {
+      const hourSel = document.getElementById(hourId);
+      const minSel = document.getElementById(minId);
+      const ampmSel = document.getElementById(ampmId);
+      if (!hourSel || !minSel || !ampmSel) return;
+      const pad = (n) => String(n).padStart(2, "0");
+
+      let hh = parseInt(hourSel.value, 10);
+      const mm = parseInt(minSel.value, 10);
+      if (reminderTimeFormat === "12h") {
+        const period = ampmSel.value;
+        if (period === "AM") hh = hh === 12 ? 0 : hh;
+        else hh = hh === 12 ? 12 : hh + 12;
+      }
+
+      reminderTimeValue = `${pad(hh)}:${pad(mm)}`;
+      localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, reminderTimeValue);
+      syncReminderTimeUI();
+    }
+
+    function onReminderTimePartChange() {
+      applyTimeFromSelects("reminder-hour-select", "reminder-minute-select", "reminder-ampm-select");
+    }
+
+    function onQuizReminderTimePartChange() {
+      applyTimeFromSelects("quiz-reminder-hour", "quiz-reminder-minute", "quiz-reminder-ampm");
+    }
+
+    function openReminderModal() {
+      reminderTimeValue = localStorage.getItem(STORAGE_KEYS.REMINDER_TIME) || "19:00";
+      reminderTimeFormat = detectDefaultTimeFormat();
+      const fb = document.getElementById("reminder-feedback");
+      if (fb) fb.classList.add("hidden");
+      syncReminderTimeUI();
+      document.getElementById("reminder-overlay").classList.add("active");
+    }
+
+    function closeReminderModal(evt) {
+      if (!evt || evt.target.id === "reminder-overlay") {
+        document.getElementById("reminder-overlay").classList.remove("active");
+      }
+    }
+
+    function setReminderPreset(timeStr) {
+      reminderTimeValue = timeStr;
+      localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, reminderTimeValue);
+      syncReminderTimeUI();
+    }
+
+    function getReminderScheduleDetails() {
+      const timeVal = reminderTimeValue || "19:00";
+      const [hh, mm] = timeVal.split(":").map(Number);
+      const today = getTodayMidnight();
+
+      let startDate = today;
+      let endDate = new Date(today.getFullYear(), 11, 25);
+      if (today > endDate) {
+        endDate = new Date(today.getFullYear() + 1, 11, 25);
+      }
+
+      const quizOpen = !document.getElementById("quiz-section")?.classList.contains("hidden");
+
+      if (quizOpen) {
+        const preserved = getPreservedDoors();
+        const quizStart = preserved.length > 0 ? today : resolveStartDate();
+        const baseForEnd = preserved.length > 0 ? parseLocalDate(preserved[0].iso) : quizStart;
+        const quizEnd = resolveEndDate(baseForEnd);
+        startDate = quizStart > today ? quizStart : today;
+        endDate = quizEnd >= startDate ? quizEnd : startDate;
+      } else if (Array.isArray(savedSchedule) && savedSchedule.length > 0) {
+        const firstDoor = parseLocalDate(savedSchedule[0].iso);
+        const lastDoor = parseLocalDate(savedSchedule[savedSchedule.length - 1].iso);
+        startDate = firstDoor > today ? firstDoor : today;
+        endDate = lastDoor >= startDate ? lastDoor : startDate;
+      }
+
+      // If today's chosen time already passed and there are future days left, start tomorrow
+      const now = new Date();
+      const firstAlert = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), hh, mm, 0);
+      if (startDate.getTime() === today.getTime() && firstAlert <= now) {
+        const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        if (tomorrow <= endDate) startDate = tomorrow;
+      }
+
+      const startDt = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), hh, mm, 0);
+      const endDt = new Date(startDt.getTime() + 15 * 60000);
+      const count = Math.max(1, Math.round((endDate - startDate) / 86400000) + 1);
+      const siteUrl = window.location.protocol.startsWith("http")
+        ? window.location.href
+        : "https://advent-calendar-christmas.github.io";
+
+      return { timeVal, startDate, endDate, startDt, endDt, count, siteUrl };
+    }
+
+    function formatICSLocalDateTime(d) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    }
+
+    function updateReminderSummary() {
+      const { timeVal, startDate, endDate, count } = getReminderScheduleDetails();
+      const timeLabel = formatReminderTime(timeVal);
+      const summaryText = count === 1
+        ? `📆 1 reminder on ${formatShortDate(startDate)} at ${timeLabel}`
+        : `📆 Repeats daily at ${timeLabel} from ${formatShortDate(startDate)} to ${formatShortDate(endDate)} (${count} days)`;
+
+      ["reminder-range-summary", "quiz-reminder-summary"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = summaryText;
+      });
+    }
+
+    function downloadReminderICS() {
+      const { timeVal, startDt, endDt, count, siteUrl } = getReminderScheduleDetails();
+      localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, timeVal);
+
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const icsLines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Christmas Movie Advent Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:xmas-advent-${Date.now()}@advent-calendar-christmas.github.io`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART:${formatICSLocalDateTime(startDt)}`,
+        `DTEND:${formatICSLocalDateTime(endDt)}`,
+        `RRULE:FREQ=DAILY;COUNT=${count}`,
+        "SUMMARY:🎄 Open Today's Christmas Advent Door!",
+        `DESCRIPTION:Time to unwrap today's holiday movie pick!\\n\\nOpen your calendar: ${siteUrl}`,
+        `URL:${siteUrl}`,
+        "BEGIN:VALARM",
+        "TRIGGER:PT0M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:🎄 Time to open today's Advent Calendar door!",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "christmas-advent-reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      ["reminder-feedback", "quiz-reminder-feedback"].forEach(id => {
+        const fb = document.getElementById(id);
+        if (fb) {
+          fb.textContent = "✅ Downloaded! Open the file to add your daily alerts.";
+          fb.classList.remove("hidden");
+        }
+      });
+    }
+
+    function openGoogleCalendarReminder() {
+      const { timeVal, startDt, endDt, count, siteUrl } = getReminderScheduleDetails();
+      localStorage.setItem(STORAGE_KEYS.REMINDER_TIME, timeVal);
+
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: "🎄 Open Today's Christmas Advent Door!",
+        dates: `${formatICSLocalDateTime(startDt)}/${formatICSLocalDateTime(endDt)}`,
+        recur: `RRULE:FREQ=DAILY;COUNT=${count}`,
+        details: `Time to unwrap today's holiday movie pick!\n\nOpen your calendar: ${siteUrl}`
+      });
+
+      window.open(`https://calendar.google.com/calendar/render?${params.toString()}`, "_blank", "noopener,noreferrer");
+    }
+
     function getAlreadyWatchedEntries() {
       const combined = new Map();
 
@@ -2731,8 +3580,12 @@
     }
 
     function updateAlreadyWatchedCount() {
+      const count = getAlreadyWatchedEntries().length;
       const badge = document.getElementById("already-watched-count");
-      if (badge) badge.textContent = getAlreadyWatchedEntries().length;
+      if (badge) badge.textContent = count;
+      document.querySelectorAll(".already-watched-badge").forEach(el => {
+        el.textContent = count;
+      });
     }
 
     function openWatchedModal() {
@@ -2941,15 +3794,14 @@
         saveJSON(STORAGE_KEYS.WATCHED, watchedMap);
       }
 
-      // If this show is still sitting inside a calendar door, uncheck its box too
-      const domCard = document.querySelector(`.mini-media-card[data-id="${id}"]`);
-      if (domCard) {
+      document.querySelectorAll(`.mini-media-card[data-id="${id}"], .catalog-media-card[data-id="${id}"]`).forEach(domCard => {
         domCard.classList.remove("watched");
         const cb = domCard.querySelector("input[type='checkbox']");
         if (cb) cb.checked = false;
-      }
+      });
 
       updateProgressBar();
+      if (isCatalogModeActive()) renderCatalogGrid(false);
       renderWatchedModalList();
     }
 
@@ -2958,6 +3810,7 @@
         closeMusicModal();
         closeWatchedModal();
         closeGrinchModal();
+        closeReminderModal();
       }
     });
 
@@ -3008,8 +3861,19 @@
       saveJSON(STORAGE_KEYS.WATCHED, watchedMap);
       recordWatchedInHistory(id, checkboxEl.checked);
 
-      const card = checkboxEl.closest(".mini-media-card");
-      card.classList.toggle("watched", checkboxEl.checked);
+      // If unchecked, also clear from "Seen it" so it doesn't stay dimmed in Catalog mode
+      if (!checkboxEl.checked && dismissedSet.has(id)) {
+        dismissedSet.delete(id);
+        saveJSON(STORAGE_KEYS.DISMISSED, [...dismissedSet]);
+        seasonSeenSet.delete(id);
+        saveJSON(STORAGE_KEYS.SEASON_SEEN, [...seasonSeenSet]);
+      }
+
+      document.querySelectorAll(`.mini-media-card[data-id="${id}"], .catalog-media-card[data-id="${id}"]`).forEach(card => {
+        card.classList.toggle("watched", checkboxEl.checked);
+        const cb = card.querySelector("input[type='checkbox']");
+        if (cb) cb.checked = checkboxEl.checked;
+      });
 
       if (checkboxEl.checked && window.confetti) {
         confetti({
@@ -3019,7 +3883,11 @@
           colors: ["#22c55e", "#fbbf24", "#ef4444"]
         });
       }
+
       updateProgressBar();
+      if (isCatalogModeActive()) {
+        renderCatalogGrid(false);
+      }
     }
 
     function updateProgressBar() {
@@ -3065,6 +3933,479 @@
       document.getElementById("fill-local").style.width   = pct(counts["Local"]);
 
       updateAlreadyWatchedCount();
+    }
+
+    /* ========================================================================
+       7B. FULL CATALOG / PICK-YOUR-OWN BROWSE MODE
+       ======================================================================== */
+    const CATALOG_PAGE_SIZE = 36;
+    let catalogPlatformFilter = "all";
+    let catalogLetterFilter = "all";
+    let catalogVisibleLimit = CATALOG_PAGE_SIZE;
+    const expandedSeriesSet = new Set();
+
+    function isCatalogModeActive() {
+      return !document.getElementById("catalog-section").classList.contains("hidden");
+    }
+
+    function syncCatalogModeButton() {
+      const btn = document.getElementById("catalog-mode-btn");
+      if (!btn) return;
+      btn.innerHTML = isCatalogModeActive()
+        ? `<span>🎁</span><span>Advent Calendar</span>`
+        : `<span>📚</span><span>Browse Full Catalog</span>`;
+    }
+
+    function toggleCatalogMode() {
+      if (isCatalogModeActive()) {
+        exitCatalogMode();
+      } else {
+        openCatalogMode();
+      }
+    }
+
+    function openCatalogMode() {
+      document.getElementById("quiz-section").classList.add("hidden");
+      document.getElementById("loading-section").classList.add("hidden");
+      document.getElementById("calendar-section").classList.add("hidden");
+      document.getElementById("catalog-section").classList.remove("hidden");
+      localStorage.setItem(STORAGE_KEYS.VIEW_MODE, "catalog");
+
+      catalogVisibleLimit = CATALOG_PAGE_SIZE;
+      syncCatalogModeButton();
+      renderCatalogAZBar();
+      renderCatalogGrid(true);
+      updateAlreadyWatchedCount();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitCatalogMode() {
+      document.getElementById("catalog-section").classList.add("hidden");
+      localStorage.setItem(STORAGE_KEYS.VIEW_MODE, "calendar");
+
+      if (Array.isArray(savedSchedule) && savedSchedule.length > 0) {
+        renderCalendar(savedSchedule);
+        document.getElementById("calendar-section").classList.remove("hidden");
+      } else {
+        document.getElementById("quiz-section").classList.remove("hidden");
+        populateStartDateOptions();
+        goToQuizStep(1);
+      }
+
+      syncCatalogModeButton();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setCatalogPlatform(platform, btnEl) {
+      catalogPlatformFilter = platform;
+      document.querySelectorAll("#catalog-platform-pills .catalog-pill").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderCatalogGrid(true);
+    }
+
+    function setCatalogLetter(letter) {
+      catalogLetterFilter = letter;
+      renderCatalogAZBar();
+      renderCatalogGrid(true);
+    }
+
+    function renderCatalogAZBar() {
+      const bar = document.getElementById("catalog-az-bar");
+      if (!bar) return;
+      const letters = ["all", "#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+      bar.innerHTML = letters.map(l => `
+        <button
+          type="button"
+          class="az-btn ${catalogLetterFilter === l ? "active" : ""}"
+          onclick="setCatalogLetter('${l}')"
+        >${l === "all" ? "All" : l}</button>
+      `).join("");
+    }
+
+    // Strips ★, accents, leading apostrophes/quotes, and leading "the / a / an / my"
+    function getSortKey(title) {
+      return String(title || "")
+        .replace(/^★\s*/, "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .replace(/^['’"`]+/, "")
+        .replace(/^(?:the|a|an|my)\s+/i, "")
+        .replace(/^['’"`]+/, "")
+        .replace(/\./g, "")
+        .trim()
+        .toLowerCase();
+    }
+
+    function getSortLetter(sortKey) {
+      return /^[a-z]/.test(sortKey) ? sortKey[0].toUpperCase() : "#";
+    }
+
+    function parseEpisodeMeta(item) {
+      const cleanTitle = String(item.title || "").replace(/^★\s*/, "").trim();
+      const seMatch = cleanTitle.match(/(?:S|Season\s*)(\d+)(?:[\s,_-]*(?:E|Ep\.?\s*)(\d+))?/i);
+      const season = seMatch ? parseInt(seMatch[1], 10) : Infinity;
+      const episode = seMatch && seMatch[2] ? parseInt(seMatch[2], 10) : Infinity;
+
+      if (item.type === "Episode" && /\s+[—–]\s+/.test(cleanTitle)) {
+        const [showName, ...rest] = cleanTitle.split(/\s+[—–]\s+/);
+        return {
+          isSeriesEpisode: true,
+          showName: showName.trim(),
+          episodeLabel: rest.join(" — ").trim(),
+          sortKey: getSortKey(showName),
+          season,
+          episode
+        };
+      }
+
+      return {
+        isSeriesEpisode: false,
+        showName: cleanTitle,
+        episodeLabel: cleanTitle,
+        sortKey: getSortKey(cleanTitle),
+        season,
+        episode
+      };
+    }
+
+    function compareCatalogItems(a, b) {
+      const ma = parseEpisodeMeta(a);
+      const mb = parseEpisodeMeta(b);
+
+      const nameCmp = ma.sortKey.localeCompare(mb.sortKey, undefined, { numeric: true, sensitivity: "base" });
+      if (nameCmp !== 0) return nameCmp;
+
+      if (ma.season !== mb.season) return ma.season - mb.season;
+      if (ma.episode !== mb.episode) return ma.episode - mb.episode;
+
+      return ma.episodeLabel.localeCompare(mb.episodeLabel, undefined, { numeric: true, sensitivity: "base" });
+    }
+
+    function getUniqueCatalogSorted() {
+      const seen = new Set();
+      return CATALOG.filter(item => {
+        if (seen.has(item.id)) return false;
+        seen.add(item.id);
+        return true;
+      }).sort(compareCatalogItems);
+    }
+
+    function isItemWatchedAnywhere(id) {
+      return Boolean(watchedMap[id]) || watchedHistorySet.has(id) || dismissedSet.has(id);
+    }
+
+    function buildCatalogDisplayEntries(items) {
+      const seriesMap = new Map();
+      const entries = [];
+
+      items.forEach(item => {
+        const meta = parseEpisodeMeta(item);
+        if (meta.isSeriesEpisode) {
+          const key = meta.sortKey;
+          if (!seriesMap.has(key)) {
+            const group = {
+              kind: "series",
+              key,
+              showName: meta.showName,
+              sortKey: meta.sortKey,
+              items: []
+            };
+            seriesMap.set(key, group);
+            entries.push(group);
+          }
+          seriesMap.get(key).items.push(item);
+        } else {
+          entries.push({ kind: "single", sortKey: meta.sortKey, item });
+        }
+      });
+
+      // Keep 1-episode shows as clean single cards; sort multi-episode shows strictly by S/E
+      return entries.map(entry => {
+        if (entry.kind === "series" && entry.items.length === 1) {
+          return { kind: "single", sortKey: entry.sortKey, item: entry.items[0] };
+        }
+        if (entry.kind === "series") {
+          entry.items.sort(compareCatalogItems);
+        }
+        return entry;
+      });
+    }
+
+    function toggleSeriesFolder(seriesKey) {
+      if (expandedSeriesSet.has(seriesKey)) {
+        expandedSeriesSet.delete(seriesKey);
+      } else {
+        expandedSeriesSet.add(seriesKey);
+      }
+      renderCatalogGrid(false);
+    }
+
+    function loadMoreCatalogCards(showAll = false) {
+      catalogVisibleLimit = showAll ? Infinity : catalogVisibleLimit + CATALOG_PAGE_SIZE;
+      renderCatalogGrid(false);
+    }
+
+    function renderCatalogGrid(resetLimit = true) {
+      const grid = document.getElementById("catalog-grid");
+      const loadMoreEl = document.getElementById("catalog-load-more");
+      if (!grid) return;
+
+      if (resetLimit) catalogVisibleLimit = CATALOG_PAGE_SIZE;
+
+      const query = (document.getElementById("catalog-search-input")?.value || "").trim();
+      const vibeFilter = document.getElementById("catalog-vibe-select")?.value || "all";
+      const typeFilter = document.getElementById("catalog-type-select")?.value || "all";
+      const audioFilter = document.getElementById("catalog-audio-select")?.value || "all";
+      const hideWatched = Boolean(document.getElementById("catalog-hide-watched")?.checked);
+
+      const allUnique = getUniqueCatalogSorted();
+      const filtered = allUnique.filter(item => {
+        if (catalogPlatformFilter !== "all" && item.platform !== catalogPlatformFilter) return false;
+        if (vibeFilter !== "all" && item.vibe !== vibeFilter) return false;
+        if (typeFilter !== "all" && item.type !== typeFilter) return false;
+        if (audioFilter !== "all" && item.audio !== audioFilter) return false;
+        if (hideWatched && isItemWatchedAnywhere(item.id)) return false;
+
+        if (catalogLetterFilter !== "all") {
+          const letter = getSortLetter(parseEpisodeMeta(item).sortKey);
+          if (letter !== catalogLetterFilter) return false;
+        }
+
+        if (query) {
+          const acronyms = getTitleAcronyms(item.title);
+          return fuzzyMatch(`${item.title} ${item.platform} ${item.type}`, query, acronyms);
+        }
+        return true;
+      });
+
+      const entries = buildCatalogDisplayEntries(filtered);
+      updateCatalogStats(filtered.length, allUnique.length, entries.length);
+
+      if (entries.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full surface-card rounded-2xl p-10 text-center text-sm text-[var(--text-secondary)]">
+            🔍 No shows match your current filters. Try clearing your search or switching letters/platforms!
+          </div>
+        `;
+        if (loadMoreEl) loadMoreEl.innerHTML = "";
+        return;
+      }
+
+      const visibleEntries = entries.slice(0, catalogVisibleLimit);
+      const autoExpand = Boolean(query);
+
+      grid.innerHTML = visibleEntries.map((entry, idx) =>
+        entry.kind === "series"
+          ? renderSeriesCard(entry, `ser_${idx}`, autoExpand)
+          : renderCatalogCard(entry.item, `cat_${idx}_${entry.item.id}`)
+      ).join("");
+
+      if (loadMoreEl) {
+        const remaining = entries.length - visibleEntries.length;
+        loadMoreEl.innerHTML = remaining > 0
+          ? `
+            <button
+              type="button"
+              onclick="loadMoreCatalogCards(false)"
+              class="px-5 py-2.5 rounded-xl bg-red-800 hover:bg-red-700 text-white text-sm font-bold shadow transition cursor-pointer"
+            >
+              Show More (${remaining} remaining)
+            </button>
+            <button
+              type="button"
+              onclick="loadMoreCatalogCards(true)"
+              class="px-4 py-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] text-sm font-bold hover:border-amber-500 transition cursor-pointer"
+            >
+              Show All
+            </button>
+          `
+          : "";
+      }
+    }
+
+    function updateCatalogStats(shownTitles, totalTitles, cardCount) {
+      const el = document.getElementById("catalog-stats-text");
+      if (!el) return;
+      const allUnique = getUniqueCatalogSorted();
+      const total = totalTitles ?? allUnique.length;
+      const watchedTotal = allUnique.filter(item => isItemWatchedAnywhere(item.id)).length;
+      const shown = shownTitles ?? total;
+      const groupNote = cardCount && cardCount !== shown ? ` (${cardCount} cards with TV series grouped)` : "";
+
+      el.textContent = shown === total
+        ? `Showing all ${total} holiday picks${groupNote} • ${watchedTotal} watched`
+        : `Showing ${shown} of ${total} holiday picks${groupNote} • ${watchedTotal} watched`;
+    }
+
+    function renderSeriesCard(group, uid, autoExpand) {
+      const lead = group.items[0];
+      const watchedCount = group.items.filter(ep => isItemWatchedAnywhere(ep.id)).length;
+      const allWatched = watchedCount === group.items.length;
+      const isExpanded = autoExpand || expandedSeriesSet.has(group.key);
+      const platClass = getPlatformBadgeClass(lead.platform);
+      const fb = getFallbackStyle(lead.vibe);
+      const initials = group.showName.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      const safeKey = group.key.replace(/'/g, "\\'");
+
+      return `
+        <article class="catalog-media-card ${allWatched ? "watched" : ""}" data-series="${escapeHtml(group.key)}">
+          <div class="flex gap-3 items-start">
+            <div class="poster-box">
+              <img
+                src="${lead.poster}"
+                alt="${escapeHtml(group.showName)}"
+                class="poster-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="poster-fallback" style="display:none; background:${fb.bg};">
+                <span class="text-lg mb-0.5">${fb.icon}</span>
+                <span>${initials || "📺"}</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm leading-snug line-clamp-2" title="${escapeHtml(group.showName)}">
+                📺 ${escapeHtml(group.showName)}
+              </div>
+
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${platClass}">${lead.platform}</span>
+                <span class="font-semibold">${group.items.length} Episodes</span>
+                <span class="series-progress px-1.5 py-0.5 rounded bg-green-600/15 text-green-700 dark:text-green-400 text-[10px] font-bold">
+                  ${watchedCount}/${group.items.length} watched
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onclick="toggleSeriesFolder('${safeKey}')"
+                  class="px-3 py-1 rounded-lg bg-red-800/10 hover:bg-red-800/20 text-red-800 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-300 border border-red-800/25 dark:border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                >
+                  ${isExpanded ? "▴ Hide Episodes" : `▾ View ${group.items.length} Episodes`}
+                </button>
+
+                <button
+                  type="button"
+                  onclick="toggleOverview('ov_${uid}', this)"
+                  class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                >
+                  📖 Overview
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ov_${uid}" class="overview-drawer text-xs leading-relaxed text-[var(--text-secondary)]">
+            ${escapeHtml(lead.overview || "")}
+          </div>
+
+          ${isExpanded ? `
+            <div class="series-episodes-list mt-3 pt-2.5 border-t border-[var(--border-soft)] flex flex-col gap-1.5 pr-1">
+              ${group.items.map(ep => {
+                const epWatched = isItemWatchedAnywhere(ep.id);
+                const epMeta = parseEpisodeMeta(ep);
+                return `
+                  <div class="catalog-ep-row flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--bg-subtle)] text-xs ${epWatched ? "opacity-60" : ""}" data-id="${ep.id}">
+                    <label class="inline-flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        class="w-3.5 h-3.5 accent-green-700 rounded cursor-pointer shrink-0"
+                        ${epWatched ? "checked" : ""}
+                        onchange="toggleWatched('${ep.id}', this)"
+                      />
+                      <a
+                        href="${ep.url}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold truncate hover:text-red-700 dark:hover:text-amber-400 transition"
+                        title="${escapeHtml(epMeta.episodeLabel)}"
+                      >
+                        ${escapeHtml(epMeta.episodeLabel)}
+                      </a>
+                    </label>
+                    <span class="text-[10px] text-[var(--text-secondary)] shrink-0">⏱ ${ep.duration}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    function renderCatalogCard(item, uid) {
+      const isWatched = isItemWatchedAnywhere(item.id);
+      const platClass = getPlatformBadgeClass(item.platform);
+      const fb = getFallbackStyle(item.vibe);
+      const initials = item.title.replace(/[^A-Za-z0-9 ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      const audioBadge = item.audio
+        ? `<span class="px-1.5 py-0.5 rounded bg-slate-500/15 text-[10px] font-bold uppercase">${escapeHtml(item.audio)}</span>`
+        : "";
+
+      return `
+        <article class="catalog-media-card ${isWatched ? "watched" : ""}" data-id="${item.id}" data-platform="${item.platform}">
+          <div class="flex gap-3 items-start flex-1">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="poster-box block" title="Watch ${escapeHtml(item.title)}">
+              <img
+                src="${item.poster}"
+                alt="${escapeHtml(item.title)}"
+                class="poster-img"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="poster-fallback" style="display:none; background:${fb.bg};">
+                <span class="text-lg mb-0.5">${fb.icon}</span>
+                <span>${initials || "🎄"}</span>
+              </div>
+            </a>
+
+            <div class="flex-1 min-w-0">
+              <a
+                href="${item.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block font-bold text-sm leading-snug hover:text-red-700 dark:hover:text-amber-400 transition line-clamp-2"
+                title="${escapeHtml(item.title)}"
+              >
+                ${escapeHtml(item.title)}
+              </a>
+
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${platClass}">${item.platform}</span>
+                ${audioBadge}
+                <span>${item.type} • ⏱ ${item.duration}</span>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    class="w-4 h-4 accent-green-700 rounded cursor-pointer"
+                    ${isWatched ? "checked" : ""}
+                    onchange="toggleWatched('${item.id}', this)"
+                  />
+                  <span>Watched</span>
+                </label>
+
+                <button
+                  type="button"
+                  onclick="toggleOverview('ov_${uid}', this)"
+                  class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                >
+                  📖 Overview
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ov_${uid}" class="overview-drawer text-xs leading-relaxed text-[var(--text-secondary)]">
+            ${escapeHtml(item.overview || "")}
+          </div>
+        </article>
+      `;
     }
 
     /* ========================================================================
@@ -3138,14 +4479,21 @@
 
       archiveExpiredSeasonIfNeeded();
 
-      // Skip quiz automatically if an active saved schedule already exists in localStorage
+      const savedViewMode = localStorage.getItem(STORAGE_KEYS.VIEW_MODE);
       if (Array.isArray(savedSchedule) && savedSchedule.length > 0) {
-        syncNewCatalogItemsIntoUnopenedDoors();
+        syncClosedDoorsOnUpdate();
         renderCalendar(savedSchedule);
+      }
+
+      if (savedViewMode === "catalog") {
+        openCatalogMode();
+      } else if (Array.isArray(savedSchedule) && savedSchedule.length > 0) {
         document.getElementById("calendar-section").classList.remove("hidden");
+        syncCatalogModeButton();
       } else {
         document.getElementById("quiz-section").classList.remove("hidden");
         goToQuizStep(1);
+        syncCatalogModeButton();
       }
     });
   </script>
