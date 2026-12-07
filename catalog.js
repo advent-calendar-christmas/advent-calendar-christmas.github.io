@@ -936,6 +936,58 @@ const CATALOG = [
     "overview": "When a disgruntled elf named Swizzle steals Santa Claus's magical sack of presents, Santa turns to Vance, a skilled thief fresh out of prison, to get it back. Alongside his young daughter and a ragtag crew, Vance must pull off the heist of a lifetime to recover the bag and save Christmas."
   },
   {
+    "id": "xmas649",
+    "title": "★Following Yonder Star",
+    "type": "Movie",
+    "vibe": "magic",
+    "duration": "1h 22min",
+    "mins": 82,
+    "audio": "vo",
+    "platform": "TF1+",
+    "poster": "https://image.tmdb.org/t/p/original/tIX3upo5WdwH83SIVVV3NcKKza0.jpg",
+    "url": "https://www.tf1.fr/tf1/une-nouvelle-etoile-pour-noel/videos/une-nouvelle-etoile-pour-noel-79765477.html",
+    "overview": "After a scandal upends her life, former TV star Abby Marshall retreats to a luxury Vermont resort for Christmas, only for a booking mishap to land her at a quaint bed-and-breakfast run by an astronomy teacher. While helping the innkeeper and his daughter direct the local children's Christmas pageant, Abby discovers unexpected community, renewed hope, and holiday romance."
+  },
+  {
+    "id": "xmas650",
+    "title": "★A Not So Royal Christmas",
+    "type": "Movie",
+    "vibe": "magic",
+    "duration": "1h 20min",
+    "mins": 80,
+    "audio": "vo",
+    "platform": "TF1+",
+    "poster": "https://image.tmdb.org/t/p/original/1OklGsqY6yRplPFnTJwd1fqK9Cl.jpg",
+    "url": "https://www.tf1.fr/tf1/un-noel-presque-royal/videos/un-noel-presque-royal-43678940.html",
+    "overview": "When tabloid journalist Charlotte tries to land a holiday interview with a notoriously reclusive Count, she has no idea the real royal fled town years ago. To keep up appearances, the royal family convinces their groundskeeper, Adam, to pose as the Count—sparking an unexpected Christmas romance as the charade gets harder to maintain."
+  },
+  {
+    "id": "xmas651",
+    "title": "★A Danish Christmas",
+    "type": "Movie",
+    "vibe": "magic",
+    "duration": "1h 20min",
+    "mins": 80,
+    "audio": "vo",
+    "platform": "TF1+",
+    "poster": "https://image.tmdb.org/t/p/original/ii8ssE4a5EHXcjFkGPdEwMZ46Oh.jpg",
+    "url": "https://www.tf1.fr/tf1/un-noel-danois/videos/un-noel-danois_rp-20261119-8599.html",
+    "overview": "When Marie returns home to Copenhagen to help her family's struggling inn for the holidays, she mistakes a visiting guest named Ryan for a travel writer and goes all out to curate a tour in search of hygge. As she tries to orchestrate the perfect Danish Christmas to impress him, Marie discovers that genuine warmth, connection, and romance happen naturally."
+  },
+  {
+    "id": "xmas556",
+    "title": "★A Joyous Christmas",
+    "type": "Movie",
+    "vibe": "magic",
+    "duration": "1h 20min",
+    "mins": 80,
+    "audio": "vo",
+    "platform": "TF1+",
+    "poster": "https://image.tmdb.org/t/p/original/HepGTcrZXntj9kVbWdtiGhwc9I.jpg",
+    "url": "https://www.tf1.fr/tf1-series-films/une-coach-pour-noel/videos/une-coach-pour-noel_rp-20261119-7149.html",
+    "overview": "When self-help author Rachel returns to her hometown to promote her new book for the holidays, her perspective is shaken up after a mysterious stranger named Joy saves her from a near-fatal accident. As she spends time with Joy and bonds with Jack—the charming journalist profiling her—Rachel rediscovers the true meaning of Christmas and opens her heart to love."
+  },
+  {
     "id": "xmas539",
     "title": "★Alien Xmas",
     "type": "Movie",
@@ -8344,19 +8396,6 @@ const CATALOG = [
     "poster": "images/Wizards_Christmas.jpg",
     "url": "https://www.disneyplus.com/fr-fr/play/72b350db-0df2-406e-b263-5e6a6773dd43",
     "overview": "An adult Justin Russo has chosen to live a normal mortal life with his family until an energetic young wizard shows up at his doorstep needing mentorship. He is forced to dust off his magical skills to guide her while trying to keep the mystical world hidden from everyday reality."
-  },
-  {
-    "id": "xmas556",
-    "title": "★Wrapped Up in Christmas",
-    "type": "Movie",
-    "vibe": "romance",
-    "duration": "1h 27min",
-    "mins": 87,
-    "audio": "vo",
-    "platform": "TF1+",
-    "poster": "https://image.tmdb.org/t/p/original/7dPapd7HBDKwd7OyQ6pLWaGgVuk.jpg",
-    "url": "https://www.tf1.fr/tf1/un-noel-en-cadeau/videos/un-noel-en-cadeau-90069348.html",
-    "overview": "Wrapped Up in Christmas (2017) follows the manager of a struggling local bookstore and a corporate leasing agent who find themselves on opposing sides when his company plans to redevelop the shopping mall just before the holidays. As they are forced to work together on a charity wrapping station, their initial rivalry melts away into a heartwarming festive romance."
   },
   {
     "id": "xmas415",
