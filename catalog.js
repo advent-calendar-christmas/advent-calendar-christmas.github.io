@@ -975,6 +975,19 @@ const CATALOG = [
     "overview": "When Marie returns home to Copenhagen to help her family's struggling inn for the holidays, she mistakes a visiting guest named Ryan for a travel writer and goes all out to curate a tour in search of hygge. As she tries to orchestrate the perfect Danish Christmas to impress him, Marie discovers that genuine warmth, connection, and romance happen naturally."
   },
   {
+    "id": "xmas652",
+    "title": "★The 12 Dates of Christmas",
+    "type": "Movie",
+    "vibe": "magic",
+    "duration": "1h 36min",
+    "mins": 96,
+    "audio": "vo",
+    "platform": "Prime Video",
+    "poster": "https://image.tmdb.org/t/p/original/s0nZXxs5BAWoLU7nweBfBPhwblh.jpg",
+    "url": "https://www.primevideo.com/detail/0LW91UXM10EBBOW75AAEZPK80V?ref_=atv_sr_fle_c_sr782405_pvsearchresults_1_1",
+    "overview": "After her younger siblings start settling down, career-focused shop owner Christina Walker sets herself a festive challenge to go on 12 dates in the 12 weeks leading up to Christmas in hopes of finding Mr. Right. As she navigates a string of unpredictable online dates, reconnecting with her old schoolmate Peter shows her that love rarely sticks to a schedule."
+  },
+  {
     "id": "xmas556",
     "title": "★A Joyous Christmas",
     "type": "Movie",
