@@ -1,31 +1,5 @@
 const CATALOG = [
   {
-    "id": "xmas419",
-    "title": "★Arthur Christmas",
-    "type": "Movie",
-    "vibe": "magic",
-    "duration": "1h 37min",
-    "mins": 97,
-    "audio": "vo",
-    "platform": "Netflix",
-    "poster": "https://image.tmdb.org/t/p/original/yF7SNheAGWavNnjbAronedwjC1N.jpg",
-    "url": "https://www.netflix.com/watch/70202138?trackId=284616272&tctx=0%2C0%2Cbf37cb6b-3226-4459-b77c-a716dc77b275%2Cbf37cb6b-3226-4459-b77c-a716dc77b275%7C%3DeyJwYWdlSWQiOiJhNTA0YTMxZi1kMTcxLTRkZGQtYTZiYy1hZTM3YzI0YTNiNWMvMS8vYXJ0aHVyLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C70202138%2CVideo%3A70202138%2CminiDpPlayButton%2Csdp%257C87298590-43d1-11e6-a771-22000b7911a0%257Cen",
-    "overview": "When Santa's ultra-high-tech North Pole operation accidentally leaves one little girl's gift behind, his clumsy but fiercely passionate son, Arthur, embarks on a frantic, old-school mission to deliver it before dawn. Teaming up with his rebellious Grandsanta and an over-eager wrapping elf, Arthur uses a rusty wooden sleigh to ensure no child is forgotten on Christmas morning."
-  },
-  {
-    "id": "xmas283",
-    "title": "★Christmas with the Kranks",
-    "type": "Movie",
-    "vibe": "romance",
-    "duration": "1h",
-    "mins": 60,
-    "audio": "vo",
-    "platform": "Netflix",
-    "poster": "https://image.tmdb.org/t/p/original/aEWoqeS0AtsoCoUhaRL7D94BVSU.jpg",
-    "url": "https://www.netflix.com/watch/70011207?trackId=284616272&tctx=0%2C0%2C86f71b43-9ba7-466f-a542-02314cf47ae8%2C86f71b43-9ba7-466f-a542-02314cf47ae8%7C%3DeyJwYWdlSWQiOiJjMWM5NTY1Ni01OTBlLTRkNjgtOWY5OS02OWI4ZWMwMDcyMTMvMS8vY2hyaXN0bWFzIHdpdGggdGhlIC8wLzAiLCJsb2NhbFNlY3Rpb25JZCI6IjIifQ%3D%3D%2C%2C%2C%2C%2C70011207%2CVideo%3A70011207%2CminiDpPlayButton%2Csdp%257C8d309344-d39b-11e4-a864-454b47656f79%257Cen",
-    "overview": "After deciding to skip the holidays for a Caribbean cruise, a couple is thrown into an absolute panic when their daughter announces she is unexpectedly coming home for Christmas. They must frantically scramble to recreate their usual festive traditions at the last minute, leading to hilarious slapstick chaos with their Christmas-obsessed neighbors."
-  },
-  {
     "id": "xmas553",
     "title": "★1000 Miles from Christmas",
     "type": "Movie",
