@@ -2038,7 +2038,8 @@
       CODE_VERSION: "xmas_advent_code_version_v1",
       VIEW_MODE: "xmas_advent_view_mode_v1",
       REMINDER_TIME: "xmas_advent_reminder_time_v1",
-      REMINDER_FORMAT: "xmas_advent_reminder_format_v1"
+      REMINDER_FORMAT: "xmas_advent_reminder_format_v1",
+      WATCHED_EPISODES: "xmas_advent_watched_episodes_v1"
     };
 
     const defaultPrefs = {
@@ -2058,6 +2059,7 @@
     let savedSchedule = loadJSON(STORAGE_KEYS.SCHEDULE, null);
     let openDoorsMap = loadJSON(STORAGE_KEYS.OPEN_DOORS, {});
     let watchedMap = loadJSON(STORAGE_KEYS.WATCHED, {});
+    let watchedEpisodesMap = loadJSON(STORAGE_KEYS.WATCHED_EPISODES, {});
     let countdownMode = localStorage.getItem(STORAGE_KEYS.COUNTDOWN_MODE) || "nights";
     let activeTodayKey = formatISODate(getTodayMidnight());
 
@@ -2969,7 +2971,7 @@
 
               <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${platClass}">${item.platform}</span>
-                <span>${item.type} • ⏱ ${item.duration}</span>
+                <span>${item.type} • ⏱ <span class="show-duration-label">${getShowTimeLabel(item)}</span></span>
               </div>
 
               <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5">
@@ -2992,6 +2994,15 @@
                   >
                     🔄 Seen it
                   </button>
+                  ${item.episodes?.length ? `
+                    <button
+                      type="button"
+                      onclick="toggleEpisodesDrawer('ep_${uid}', this, ${item.episodes.length})"
+                      class="px-2 py-1 rounded-lg bg-red-800/10 hover:bg-red-800/20 text-red-800 dark:bg-amber-500/15 dark:text-amber-300 border border-red-800/25 dark:border-amber-500/30 text-[10px] font-bold whitespace-nowrap transition cursor-pointer"
+                    >
+                      📺 Episodes (${item.episodes.length})
+                    </button>
+                  ` : ""}
                   <button
                     type="button"
                     onclick="toggleOverview('ov_${uid}', this)"
@@ -3007,6 +3018,7 @@
           <div id="ov_${uid}" class="overview-drawer text-xs leading-relaxed text-[var(--text-secondary)]">
             ${escapeHtml(item.overview)}
           </div>
+          ${renderEpisodesDrawer(item, uid)}
         </div>
       `;
     }
@@ -3856,10 +3868,138 @@
       saveJSON(WATCHED_HISTORY_KEY, [...watchedHistorySet]);
     }
 
+    function formatTimeLeft(totalMins, hasStarted) {
+      if (totalMins <= 0) return "Done ✓";
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      const timeStr = h > 0
+        ? (m > 0 ? `${h}h ${m}min` : `${h}h`)
+        : `${m}min`;
+      return hasStarted ? `${timeStr} left` : timeStr;
+    }
+
+    function getShowTimeLabel(item) {
+      if (!item.episodes || item.episodes.length === 0) {
+        return item.duration;
+      }
+
+      const showProgress = watchedEpisodesMap[item.id] || {};
+      let remainingMins = 0;
+      let watchedCount = 0;
+
+      item.episodes.forEach(ep => {
+        if (showProgress[ep.id]) {
+          watchedCount++;
+        } else {
+          remainingMins += ep.mins;
+        }
+      });
+
+      return formatTimeLeft(remainingMins, watchedCount > 0);
+    }
+
+    function toggleEpisodesDrawer(drawerId, btnEl, totalCount) {
+      const drawer = document.getElementById(drawerId);
+      const isOpen = drawer.classList.toggle("open");
+      btnEl.textContent = isOpen ? "✖ Close" : `📺 Episodes (${totalCount})`;
+    }
+
+    function renderEpisodesDrawer(item, uid) {
+      if (!item.episodes || item.episodes.length === 0) return "";
+      const showProgress = watchedEpisodesMap[item.id] || {};
+
+      return `
+        <div id="ep_${uid}" class="overview-drawer text-xs">
+          <div class="flex flex-col gap-1.5 pt-1">
+            ${item.episodes.map(ep => {
+              const checked = Boolean(showProgress[ep.id]);
+              return `
+                <label class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-[var(--bg-subtle)] cursor-pointer ${checked ? "opacity-60 line-through" : ""}">
+                  <span class="inline-flex items-center gap-2 min-w-0">
+                    <input
+                      type="checkbox"
+                      class="w-3.5 h-3.5 accent-green-700 rounded cursor-pointer shrink-0"
+                      data-ep-id="${ep.id}"
+                      ${checked ? "checked" : ""}
+                      onchange="toggleEpisodeWatched('${item.id}', '${ep.id}', this)"
+                    />
+                    <span class="truncate font-medium">${escapeHtml(ep.title)}</span>
+                  </span>
+                  <span class="text-[10px] text-[var(--text-secondary)] shrink-0">${ep.mins}min</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateShowDurationUI(showId) {
+      const item = CATALOG_BY_ID[showId];
+      if (!item) return;
+      const newLabel = getShowTimeLabel(item);
+      document.querySelectorAll(`.mini-media-card[data-id="${showId}"], .catalog-media-card[data-id="${showId}"]`).forEach(card => {
+        const timeEl = card.querySelector(".show-duration-label");
+        if (timeEl) timeEl.textContent = newLabel;
+      });
+    }
+
+    function toggleEpisodeWatched(showId, epId, checkboxEl) {
+      const item = CATALOG_BY_ID[showId];
+      if (!item || !item.episodes) return;
+
+      if (!watchedEpisodesMap[showId]) watchedEpisodesMap[showId] = {};
+      watchedEpisodesMap[showId][epId] = checkboxEl.checked;
+      saveJSON(STORAGE_KEYS.WATCHED_EPISODES, watchedEpisodesMap);
+
+      // Sync row styling & identical episode checkboxes if the show is visible in multiple places
+      document.querySelectorAll(`[data-id="${showId}"] input[data-ep-id="${epId}"]`).forEach(cb => {
+        cb.checked = checkboxEl.checked;
+        cb.closest("label")?.classList.toggle("opacity-60", checkboxEl.checked);
+        cb.closest("label")?.classList.toggle("line-through", checkboxEl.checked);
+      });
+
+      // Update the live "7h left / 5h 30min left / 20min left" label
+      updateShowDurationUI(showId);
+
+      // Auto-check/uncheck the main "Watched" box when all episodes are done
+      const allDone = item.episodes.every(ep => Boolean(watchedEpisodesMap[showId]?.[ep.id]));
+      if (allDone !== Boolean(watchedMap[showId])) {
+        watchedMap[showId] = allDone;
+        saveJSON(STORAGE_KEYS.WATCHED, watchedMap);
+        recordWatchedInHistory(showId, allDone);
+
+        document.querySelectorAll(`.mini-media-card[data-id="${showId}"], .catalog-media-card[data-id="${showId}"]`).forEach(card => {
+          card.classList.toggle("watched", allDone);
+          const mainCb = card.querySelector("input[type='checkbox']");
+          if (mainCb) mainCb.checked = allDone;
+        });
+
+        updateProgressBar();
+      }
+    }
+
     function toggleWatched(id, checkboxEl) {
       watchedMap[id] = checkboxEl.checked;
       saveJSON(STORAGE_KEYS.WATCHED, watchedMap);
       recordWatchedInHistory(id, checkboxEl.checked);
+
+      // Keep episode checkboxes & remaining time in sync when clicking the main Watched box
+      const item = CATALOG_BY_ID[id];
+      if (item?.episodes?.length) {
+        watchedEpisodesMap[id] = {};
+        if (checkboxEl.checked) {
+          item.episodes.forEach(ep => { watchedEpisodesMap[id][ep.id] = true; });
+        }
+        saveJSON(STORAGE_KEYS.WATCHED_EPISODES, watchedEpisodesMap);
+
+        document.querySelectorAll(`[data-id="${id}"] input[data-ep-id]`).forEach(epCb => {
+          epCb.checked = checkboxEl.checked;
+          epCb.closest("label")?.classList.toggle("opacity-60", checkboxEl.checked);
+          epCb.closest("label")?.classList.toggle("line-through", checkboxEl.checked);
+        });
+        updateShowDurationUI(id);
+      }
 
       // If unchecked, also clear from "Seen it" so it doesn't stay dimmed in Catalog mode
       if (!checkboxEl.checked && dismissedSet.has(id)) {
@@ -4376,7 +4516,7 @@
               <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${platClass}">${item.platform}</span>
                 ${audioBadge}
-                <span>${item.type} • ⏱ ${item.duration}</span>
+                <span>${item.type} • ⏱ <span class="show-duration-label">${getShowTimeLabel(item)}</span></span>
               </div>
 
               <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -4390,13 +4530,24 @@
                   <span>Watched</span>
                 </label>
 
-                <button
-                  type="button"
-                  onclick="toggleOverview('ov_${uid}', this)"
-                  class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
-                >
-                  📖 Overview
-                </button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${item.episodes?.length ? `
+                    <button
+                      type="button"
+                      onclick="toggleEpisodesDrawer('ep_${uid}', this, ${item.episodes.length})"
+                      class="px-2.5 py-1 rounded-lg bg-red-800/10 hover:bg-red-800/20 text-red-800 dark:bg-amber-500/15 dark:text-amber-300 border border-red-800/25 dark:border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                    >
+                      📺 Episodes (${item.episodes.length})
+                    </button>
+                  ` : ""}
+                  <button
+                    type="button"
+                    onclick="toggleOverview('ov_${uid}', this)"
+                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    📖 Overview
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -4404,6 +4555,7 @@
           <div id="ov_${uid}" class="overview-drawer text-xs leading-relaxed text-[var(--text-secondary)]">
             ${escapeHtml(item.overview || "")}
           </div>
+          ${renderEpisodesDrawer(item, uid)}
         </article>
       `;
     }
