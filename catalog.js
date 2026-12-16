@@ -5136,11 +5136,11 @@ const CATALOG = [
     episodes: [
       { id: "e1590", title: "Episode 1590", mins: 27 },
       { id: "e1591", title: "Episode 1591", mins: 28 },
-      { id: "e1592", title: "Episode 1592", mins:  },
-      { id: "e1593", title: "Episode 1593", mins:  },
-      { id: "e1594", title: "Episode 1594", mins:  },
-      { id: "e1595", title: "Episode 1595", mins:  },
-      { id: "e1596", title: "Episode 1596", mins:  }
+      { id: "e1592", title: "Episode 1592", mins: 0 },
+      { id: "e1593", title: "Episode 1593", mins: 0 },
+      { id: "e1594", title: "Episode 1594", mins: 0 },
+      { id: "e1595", title: "Episode 1595", mins: 0 },
+      { id: "e1596", title: "Episode 1596", mins: 0 }
     ]
   },
   {
