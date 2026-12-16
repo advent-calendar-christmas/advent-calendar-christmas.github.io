@@ -1934,7 +1934,12 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/n35vysDI3z4wsHSpElErNXKsAMX.jpg",
     "url": "https://www.netflix.com/watch/81316170?trackId=284616272&tctx=0%2C0%2C4151eef0-4012-4736-82fb-16fbbb32ed9e%2C4151eef0-4012-4736-82fb-16fbbb32ed9e%7C%3DeyJwYWdlSWQiOiJhMTc4ZjBlZC0zZDAwLTRkN2MtYjY5OS1hMGU0Y2ViZTFhYWIvMS8vY2hyaXN0bWFzIGZsb3cvMC8wIiwibG9jYWxTZWN0aW9uSWQiOiIyIn0%3D%2C%2C%2C%2C%2C81214396%2CVideo%3A81316170%2CdetailsPageEpisodePlayButton%2Csdp%257C27344681-1643-11ec-a278-0a8298fdbb9d%257Cen",
-    "overview": "Christmas Flow (2021) is a French holiday romantic comedy series that follows the unexpected sparks that fly between a controversial, highly successful rapper and a fiercely independent feminist journalist. Despite their vastly different worldviews and initial hostility, the magic of the Christmas season continually crosses their paths, leading to an unlikely romance."
+    "overview": "Christmas Flow (2021) is a French holiday romantic comedy series that follows the unexpected sparks that fly between a controversial, highly successful rapper and a fiercely independent feminist journalist. Despite their vastly different worldviews and initial hostility, the magic of the Christmas season continually crosses their paths, leading to an unlikely romance.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Episode 1", mins: 48 },
+      { id: "ep2", title: "S1 E2 — Episode 2", mins: 47 },
+      { id: "ep3", title: "S1 E3 — Episode 3", mins: 54 }
+    ]
   },
   {
     "id": "xmas479",
@@ -2831,7 +2836,17 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/2VsVifJ5OCJ9L2419ZPPoGbD4up.jpg",
     "url": "https://www.netflix.com/watch/81051649?trackId=284616272&tctx=0%2C0%2Ce505a119-e0d2-4054-b8c1-91e3ee29e0c0%2Ce505a119-e0d2-4054-b8c1-91e3ee29e0c0%7C%3DeyJwYWdlSWQiOiI0OTFjMzQ1YS1jM2E0LTQxMGYtODUyMS02ZWQ1NTQ2NjZlYjAvMS8vZGFzaCBhbmQgLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C81037871%2CVideo%3A81051649%2CdetailsPageEpisodePlayButton%2Csdp%257Cdf0ecff0-ff83-11ea-9519-0ab18bf374e5%257Cen",
-    "overview": "A cynical young man and an optimistic Christmas-loving woman trade dares, dreams, and secrets via a shared notebook hidden across iconic, snow-dusted locations throughout New York City. As their written connection deepens into powerful feelings, the two must finally meet face-to-face during the holiday season."
+    "overview": "A cynical young man and an optimistic Christmas-loving woman trade dares, dreams, and secrets via a shared notebook hidden across iconic, snow-dusted locations throughout New York City. As their written connection deepens into powerful feelings, the two must finally meet face-to-face during the holiday season.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Dash", mins: 23 },
+      { id: "ep2", title: "S1 E2 — Lily", mins: 23 },
+      { id: "ep3", title: "S1 E3 — Hanukkah", mins: 25 },
+      { id: "ep4", title: "S1 E4 — Cinderella", mins: 26 },
+      { id: "ep5", title: "S1 E5 — Sofia & Edgar", mins: 27 },
+      { id: "ep6", title: "S1 E6 — Christmas Eve", mins: 25 },
+      { id: "ep7", title: "S1 E7 — Christmas", mins: 25 },
+      { id: "ep8", title: "S1 E8 — New Year's Eve", mins: 27 }
+    ]
   },
   {
     "id": "xmas54",
@@ -2987,7 +3002,14 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-episode-113-59281592.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e113", title: "Episode 113", mins: 26 },
+      { id: "e114", title: "Episode 114", mins: 25 },
+      { id: "e115", title: "Episode 115", mins: 26 },
+      { id: "e116", title: "Episode 116", mins: 28 },
+      { id: "e117", title: "Episode 117", mins: 24 }
+    ]
   },
   {
     "id": "xmas526",
@@ -3000,7 +3022,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-episode-360-29252616.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e360", title: "Episode 360", mins: 27 },
+      { id: "e361", title: "Episode 361", mins: 25 },
+      { id: "e362", title: "Episode 362", mins: 26 },
+      { id: "e363", title: "Episode 363", mins: 28 },
+      { id: "e364", title: "Episode 364", mins: 27 },
+      { id: "e365", title: "Episode 365", mins: 27 }
+    ]
   },
   {
     "id": "xmas533",
@@ -3013,7 +3043,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-episode-620-13327237.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e620", title: "Episode 620", mins: 27 },
+      { id: "e621", title: "Episode 621", mins: 28 },
+      { id: "e622", title: "Episode 622", mins: 28 },
+      { id: "e623", title: "Episode 623", mins: 27 },
+      { id: "e624", title: "Episode 624", mins: 29 },
+      { id: "e625", title: "Episode 625", mins: 28 }
+    ]
   },
   {
     "id": "xmas530",
@@ -3026,7 +3064,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-episode-822-52591906.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e822", title: "Episode 822", mins: 34 },
+      { id: "e823", title: "Episode 823", mins: 33 },
+      { id: "e824", title: "Episode 824", mins: 32 },
+      { id: "e825", title: "Episode 825", mins: 35 },
+      { id: "e826", title: "Episode 826", mins: 35 },
+      { id: "e827", title: "Episode 827", mins: 34 }
+    ]
   },
   {
     "id": "xmas532",
@@ -3039,7 +3085,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-episode-1082-13761915.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e1082", title: "Episode 1082", mins: 28 },
+      { id: "e1083", title: "Episode 1083", mins: 27 },
+      { id: "e1084", title: "Episode 1084", mins: 28 },
+      { id: "e1085", title: "Episode 1085", mins: 27 },
+      { id: "e1086", title: "Episode 1086", mins: 27 },
+      { id: "e1087", title: "Episode 1087", mins: 28 }
+    ]
   },
   {
     "id": "xmas527",
@@ -3052,7 +3106,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-du-20-decembre-2022-episode-1322-20607905.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e1322", title: "Episode 1322", mins: 28 },
+      { id: "e1323", title: "Episode 1323", mins: 27 },
+      { id: "e1324", title: "Episode 1324", mins: 28 },
+      { id: "e1325", title: "Episode 1325", mins: 27 },
+      { id: "e1326", title: "Episode 1326", mins: 28 },
+      { id: "e1327", title: "Episode 1327", mins: 28 }
+    ]
   },
   {
     "id": "xmas528",
@@ -3065,7 +3127,15 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-du-mercredi-20-decembre-2023-episode-1582-22026316.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e1582", title: "Episode 1582", mins: 28 },
+      { id: "e1583", title: "Episode 1583", mins: 26 },
+      { id: "e1584", title: "Episode 1584", mins: 30 },
+      { id: "e1585", title: "Episode 1585", mins: 28 },
+      { id: "e1586", title: "Episode 1586", mins: 27 },
+      { id: "e1587", title: "Episode 1587", mins: 26 }
+    ]
   },
   {
     "id": "xmas534",
@@ -3078,7 +3148,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-du-vendredi-6-decembre-2024-episode-1830-30750125.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e1830", title: "Episode 1830", mins: 27 },
+      { id: "e1831", title: "Episode 1831", mins: 27 },
+      { id: "e1832", title: "Episode 1832", mins: 28 },
+      { id: "e1833", title: "Episode 1833", mins: 27 },
+      { id: "e1834", title: "Episode 1834", mins: 27 },
+      { id: "e1835", title: "Episode 1835", mins: 28 },
+      { id: "e1836", title: "Episode 1836", mins: 27 }
+    ]
   },
   {
     "id": "xmas529",
@@ -3091,20 +3170,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
     "url": "https://www.tf1.fr/tf1/demain-nous-appartient/videos/demain-nous-appartient-du-lundi-8-decembre-2025-episode-2090-51999058.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
-  },
-  {
-    "id": "xmas535",
-    "title": "★Demain Nous Appartient — S10, E2350 -> E2356 - Coming Soon",
-    "type": "Episode",
-    "vibe": "sitcoms",
-    "duration": "...",
-    "mins": 25,
-    "audio": "vf",
-    "platform": "TF1+",
-    "poster": "images/Demain_Nous_Appartient_Christmaspng.png",
-    "url": "file:///Users/yasmina/Desktop/Christmas%20Tracker/index.html",
-    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances."
+    "overview": "The holiday episodes of Demain nous appartient bring a mix of cozy winter celebrations and high-stakes criminal investigations to the sunny coastal town of Sète. Amidst festive family gatherings and sparkling Christmas markets, the characters frequently find themselves entangled in gripping mysteries, dramatic secrets, and unexpected holiday romances.",
+    episodes: [
+      { id: "e2090", title: "Episode 2090", mins: 27 },
+      { id: "e2091", title: "Episode 2091", mins: 27 },
+      { id: "e2092", title: "Episode 2092", mins: 27 },
+      { id: "e2093", title: "Episode 2093", mins: 27 },
+      { id: "e2094", title: "Episode 2094", mins: 27 },
+      { id: "e2095", title: "Episode 2095", mins: 27 },
+      { id: "e2096", title: "Episode 2096", mins: 28 }
+    ]
   },
   {
     "id": "xmas318",
@@ -4495,7 +4570,12 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/wlwCRj7bwTbSLhRXRoYY9GfqGW2.jpg",
     "url": "https://www.netflix.com/watch/81094489?trackId=284616272&tctx=0%2C0%2C24733492-4c5f-4dfb-9910-d71a969e67cc%2C24733492-4c5f-4dfb-9910-d71a969e67cc%7C%3DeyJwYWdlSWQiOiJhNTA0YTMxZi1kMTcxLTRkZGQtYTZiYy1hZTM3YzI0YTNiNWMvMS8vaG9saWRheSBzZWNyZXRzLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C81011957%2CVideo%3A81094489%2CdetailsPageEpisodePlayButton%2Csdp%257C904232c0-00cb-11ea-ae40-0e7967023ffc%257Cen",
-    "overview": "Three generations of women come together for a tense and emotional family Christmas reunion in a snowy German home, where long-buried secrets and past conflicts finally rise to the surface. As they navigate holiday preparations, honest conversations allow them to confront family history and heal old wounds."
+    "overview": "Three generations of women come together for a tense and emotional family Christmas reunion in a snowy German home, where long-buried secrets and past conflicts finally rise to the surface. As they navigate holiday preparations, honest conversations allow them to confront family history and heal old wounds.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Welcome Home", mins: 37 },
+      { id: "ep2", title: "S1 E2 — Sonja's Secret", mins: 34 },
+      { id: "ep3", title: "S1 E3 — Eva's Secret", mins: 42 }
+    ]
   },
   {
     "id": "xmas148",
@@ -4586,7 +4666,29 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/9ISBql67OPMVZtTt5ZBWD3FBQpG.jpg",
     "url": "https://www.netflix.com/watch/81094492?trackId=284616272",
-    "overview": "Home for Christmas (2019) is a heartwarming Norwegian romantic comedy series following Johanne, a perpetually single healthcare worker who gets tired of her family's constant remarks about her love life and impulsively lies that she has a boyfriend. With only 24 days until Christmas Eve, she embarks on a frantic, chaotic series of blind dates and hilarious holiday speed-dating adventures to find someone to bring home for the holidays."
+    "overview": "Home for Christmas (2019) is a heartwarming Norwegian romantic comedy series following Johanne, a perpetually single healthcare worker who gets tired of her family's constant remarks about her love life and impulsively lies that she has a boyfriend. With only 24 days until Christmas Eve, she embarks on a frantic, chaotic series of blind dates and hilarious holiday speed-dating adventures to find someone to bring home for the holidays.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — The Big Christmas Lie", mins: 29 },
+      { id: "ep2", title: "S1 E2 — Henry Dating", mins: 31 },
+      { id: "ep3", title: "S1 E3 — Sugar Baby? Sugar Daddy?", mins: 26 },
+      { id: "ep4", title: "S1 E4 — Party Flirting", mins: 29 },
+      { id: "ep5", title: "S1 E5 — Heartache", mins: 27 },
+      { id: "ep6", title: "S1 E6 — The Final Christmas Countdown", mins: 31 },
+      { id: "ep7", title: "S2 E1 — Love You, Love You Not", mins: 31 },
+      { id: "ep8", title: "S2 E2 — Sweet Revenge", mins: 25 },
+      { id: "ep9", title: "S2 E3 — Stuck in the Past", mins: 28 },
+      { id: "ep10", title: "S2 E4 — Christmas Speed Dating", mins: 25 },
+      { id: "ep11", title: "S2 E5 — The Perfect Date", mins: 34 },
+      { id: "ep12", title: "S2 E6 — Christmas Chaos", mins: 30 },
+      { id: "ep13", title: "S3 E1 — The Restart", mins: 28 },
+      { id: "ep14", title: "S3 E2 — One-Night Stand", mins: 36 },
+      { id: "ep15", title: "S3 E3 — Shock Date", mins: 35 },
+      { id: "ep16", title: "S3 E4 — Is it Love in the Air?", mins: 31 },
+      { id: "ep17", title: "S3 E5 — The New Guy - or the Ex?", mins: 28 },
+      { id: "ep18", title: "S3 E6 — Heartbreak", mins: 30 },
+      { id: "ep19", title: "S3 E7 — Merry Lonely Christmas", mins: 30 },
+      { id: "ep20", title: "S3 E8 — New Year Surprise", mins: 28 },
+    ]
   },
   {
     "id": "xmas116",
@@ -4807,7 +4909,19 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/shXZvITyeSbiH55UaUyp3ZMCBNp.jpg",
     "url": "https://www.netflix.com/watch/81294417?trackId=284616272&tctx=0%2C0%2C791226f1-7e34-46cc-a8b1-a1941164f788%2C791226f1-7e34-46cc-a8b1-a1941164f788%7C%3DeyJwYWdlSWQiOiI1NTk5N2MyZC02MTViLTQ5ZTEtYjYwMy01ZmI1YzZkOTU5NGMvMS8vaG93IHRvIHJ1aW4gY2hyaXN0bWFzLzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C81294417%2CVideo%3A81294417%2CminiDpPlayButton%2Csdp%257Cf9877da0-6a8e-11ed-b0fb-0a2c75563a3f%257Cen",
-    "overview": "How to Ruin Christmas (2020) is a chaotic festive miniseries following the rebellious, free-spirited Tumi Sello, who reluctantly returns home for the holidays and promptly manages to ruin her younger sister's lavish family wedding. As frantic efforts are made to fix the ruined nuptials before Christmas Day, long-buried family secrets and hilarious dysfunctions bubble to the surface."
+    "overview": "How to Ruin Christmas (2020) is a chaotic festive miniseries following the rebellious, free-spirited Tumi Sello, who reluctantly returns home for the holidays and promptly manages to ruin her younger sister's lavish family wedding. As frantic efforts are made to fix the ruined nuptials before Christmas Day, long-buried family secrets and hilarious dysfunctions bubble to the surface.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — It's Not What it Looks Like", mins: 49 },
+      { id: "ep2", title: "S1 E2 — I'll Handle This", mins: 42 },
+      { id: "ep3", title: "S1 E3 — Can't a Girl Catch a Break?", mins: 53 },
+      { id: "ep4", title: "S2 E1 — Here We Go Again", mins: 52 },
+      { id: "ep5", title: "S2 E2 — Sorry for Your Loss", mins: 44 },
+      { id: "ep6", title: "S2 E3 — Where's Tumi?", mins: 47 },
+      { id: "ep7", title: "S2 E4 — Happily Ever After", mins: 57 },
+      { id: "ep8", title: "S3 E1 — Where There's Smoke", mins: 47 },
+      { id: "ep9", title: "S3 E2 — A Moth to the Flame", mins: 47 },
+      { id: "ep10", title: "S3 E3 — Like a House on Fire", mins: 51 }
+    ]
   },
   {
     "id": "xmas555",
@@ -4846,7 +4960,21 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/47E32jQ5iIKbrKK0vY9HXsyRXo7.jpg",
     "url": "https://www.netflix.com/watch/81414653?trackId=284616272",
-    "overview": "The Italian romantic comedy series I Hate Christmas follows Gianna, a cynical nurse who desperately lies to her family about having a boyfriend to survive their festive judgment. With only 24 days until Christmas dinner, she embarks on a hilarious, chaotic countdown filled with disastrous blind dates and unexpected romantic mishaps to find someone to bring home."
+    "overview": "The Italian romantic comedy series I Hate Christmas follows Gianna, a cynical nurse who desperately lies to her family about having a boyfriend to survive their festive judgment. With only 24 days until Christmas dinner, she embarks on a hilarious, chaotic countdown filled with disastrous blind dates and unexpected romantic mishaps to find someone to bring home.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — The Big Christmas Lie", mins: 31 },
+      { id: "ep2", title: "S1 E2 — Bicycles", mins: 35 },
+      { id: "ep3", title: "S1 E3 — You're Special", mins: 29 },
+      { id: "ep4", title: "S1 E4 — Perpectives", mins: 28 },
+      { id: "ep5", title: "S1 E5 — The PArty's Over", mins: 28 },
+      { id: "ep6", title: "S1 E6 — Like a Nativity Scene", mins: 38 },
+      { id: "ep7", title: "S2 E1 — Queen Christmas", mins: 32 },
+      { id: "ep8", title: "S2 E2 — Anyone Will Do", mins: 32 },
+      { id: "ep9", title: "S2 E3 — Everyone But Me", mins: 33 },
+      { id: "ep10", title: "S2 E4 — Onwards and Upwards", mins: 35 },
+      { id: "ep11", title: "S2 E5 — A Guarded Heart", mins: 29 },
+      { id: "ep12", title: "S2 E6 — Santa's Sleigh", mins: 35 }
+    ]
   },
   {
     "id": "xmas275",
@@ -4872,7 +5000,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-episode-31-98500916.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e31", title: "Episode 31", mins: 26 },
+      { id: "e32", title: "Episode 32", mins: 27 },
+      { id: "e33", title: "Episode 33", mins: 28 },
+      { id: "e34", title: "Episode 34", mins: 26 },
+      { id: "e35", title: "Episode 35", mins: 30 },
+      { id: "e36", title: "Episode 36", mins: 28 },
+      { id: "e37", title: "Episode 37", mins: 27 }
+    ]
   },
   {
     "id": "xmas326",
@@ -4885,7 +5022,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-episode-295-06328420.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e295", title: "Episode 295", mins: 27 },
+      { id: "e296", title: "Episode 296", mins: 26 },
+      { id: "e297", title: "Episode 297", mins: 26 },
+      { id: "e298", title: "Episode 298", mins: 27 },
+      { id: "e299", title: "Episode 299", mins: 26 },
+      { id: "e300", title: "Episode 300", mins: 26 },
+      { id: "e301", title: "Episode 301", mins: 25 }
+    ]
   },
   {
     "id": "xmas327",
@@ -4898,7 +5044,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-du-20-decembre-2022-episode-560-79604272.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e560", title: "Episode 560", mins: 29 },
+      { id: "e561", title: "Episode 561", mins: 29 },
+      { id: "e562", title: "Episode 562", mins: 29 },
+      { id: "e563", title: "Episode 563", mins: 29 },
+      { id: "e564", title: "Episode 564", mins: 28 },
+      { id: "e565", title: "Episode 565", mins: 29 },
+      { id: "e566", title: "Episode 566", mins: 28 }
+    ]
   },
   {
     "id": "xmas324",
@@ -4911,7 +5066,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-du-mardi-19-decembre-2023-episode-820-13275401.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e820", title: "Episode 820", mins: 27 },
+      { id: "e821", title: "Episode 821", mins: 28 },
+      { id: "e822", title: "Episode 822", mins: 28 },
+      { id: "e823", title: "Episode 823", mins: 26 },
+      { id: "e824", title: "Episode 824", mins: 25 },
+      { id: "e825", title: "Episode 825", mins: 27 },
+      { id: "e826", title: "Episode 826", mins: 24 }
+    ]
   },
   {
     "id": "xmas329",
@@ -4924,7 +5088,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-du-mercredi-18-decembre-2024-episode-1070-86917267.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e1070", title: "Episode 1070", mins: 28 },
+      { id: "e1071", title: "Episode 1071", mins: 27 },
+      { id: "e1072", title: "Episode 1072", mins: 27 },
+      { id: "e1073", title: "Episode 1073", mins: 27 },
+      { id: "e1074", title: "Episode 1074", mins: 27 },
+      { id: "e1075", title: "Episode 1075", mins: 29 },
+      { id: "e1076", title: "Episode 1076", mins: 28 }
+    ]
   },
   {
     "id": "xmas330",
@@ -4937,7 +5110,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
     "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/ici-tout-commence-du-jeudi-18-decembre-2025-episode-1330-94060329.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e1330", title: "Episode 1330", mins: 27 },
+      { id: "e1331", title: "Episode 1331", mins: 26 },
+      { id: "e1332", title: "Episode 1332", mins: 27 },
+      { id: "e1333", title: "Episode 1333", mins: 27 },
+      { id: "e1334", title: "Episode 1334", mins: 26 },
+      { id: "e1335", title: "Episode 1335", mins: 27 },
+      { id: "e1336", title: "Episode 1336", mins: 29 }
+    ]
   },
   {
     "id": "xmas325",
@@ -4949,8 +5131,17 @@ const CATALOG = [
     "audio": "vf",
     "platform": "TF1+",
     "poster": "images/Ici_Tout_Commence_Christmas.png",
-    "url": "file:///Users/yasmina/Desktop/Christmas%20Tracker/index.html",
-    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations."
+    "url": "https://www.tf1.fr/tf1/ici-tout-commence/videos/avant-premiere-ici-tout-commence-du-16-decembre-2026-episode-1590_ep-20261130-3497.html",
+    "overview": "The holiday episodes of Ici tout commence bring high-stakes culinary drama and romantic intrigue to the snowy grounds of the prestigious Auguste Armand institute. Amidst festive banquets and masterclasses, students and chefs navigate complex family reunions, explosive secrets, and heartwarming holiday reconciliations.",
+    episodes: [
+      { id: "e1590", title: "Episode 1590", mins: 27 },
+      { id: "e1591", title: "Episode 1591", mins: 28 },
+      { id: "e1592", title: "Episode 1592", mins:  },
+      { id: "e1593", title: "Episode 1593", mins:  },
+      { id: "e1594", title: "Episode 1594", mins:  },
+      { id: "e1595", title: "Episode 1595", mins:  },
+      { id: "e1596", title: "Episode 1596", mins:  }
+    ]
   },
   {
     "id": "xmas267",
@@ -5015,7 +5206,16 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/ovPaktczFXRkNGDYRW3jkJfTO1p.jpg",
     "url": "https://www.netflix.com/watch/81907910?trackId=284616272&tctx=0%2C2%2C3b75c14b-8315-496d-8be9-ebf17b89b9d5%2C3b75c14b-8315-496d-8be9-ebf17b89b9d5%7C%3DeyJwYWdlSWQiOiIzNzc1OWU0My1jOTdlLTQyNWItOWQ0ZS0yNDFiYmZlY2FlOTEvMS8vaXMgaXQgY2FrZS8wLzAiLCJsb2NhbFNlY3Rpb25JZCI6IjIifQ%3D%3D%2C%2C%2C%2C%2C81927150%2CVideo%3A81907910%2CdetailsPageEpisodePlayButton%2Csdp%257C9994ef22-aedf-11f0-b678-0e40967d8cb5%257Cen",
-    "overview": "Skilled bakers craft jaw-dropping, hyper-realistic cakes disguised as festive holiday items to fool a panel of celebrity judges. Contestants compete for a cash prize while viewers are left guessing which everyday winter objects are actually made of sweet treats."
+    "overview": "Skilled bakers craft jaw-dropping, hyper-realistic cakes disguised as festive holiday items to fool a panel of celebrity judges. Contestants compete for a cash prize while viewers are left guessing which everyday winter objects are actually made of sweet treats.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — All-Star Cakemas!", mins: 41 },
+      { id: "ep2", title: "S1 E2 — Snow Many Cakes", mins: 39 },
+      { id: "ep3", title: "S1 E3 — Season's Eatings", mins: 39 },
+      { id: "ep4", title: "S1 E4 — Tis the Season For a Winner", mins: 41 },
+      { id: "ep5", title: "S2 E1 — A Very Merry Cakemas", mins: 40 },
+      { id: "ep6", title: "S2 E2 — It's a Wonderful Cake", mins: 39 },
+      { id: "ep7", title: "S2 E3 — A Winner Wonderland", mins: 40 }
+    ]
   },
   {
     "id": "xmas391",
@@ -5496,7 +5696,13 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/x7UZVTEr26H5yCSVQoKTeBdvUvg.jpg",
     "url": "https://www.netflix.com/watch/81923755?trackId=284616272&tctx=0%2C0%2C2ec55a8b-7b05-451f-8e90-fc7ab4583076%2C2ec55a8b-7b05-451f-8e90-fc7ab4583076%7C%3DeyJwYWdlSWQiOiI2MmI0NjI3Yy1kODRjLTQ4ODItYWQzMS1jODA0NjhkZjZjYjMvMS8vbWFuIHZzIGJhYi8wLzAiLCJsb2NhbFNlY3Rpb25JZCI6IjIifQ%3D%3D%2C%2C%2C%2C%2C81923753%2CVideo%3A81923755%2CdetailsPageEpisodePlayButton%2Csdp%257C2969ebe1-bf03-11f0-b73b-0ea199bbbb1d%257Cen",
-    "overview": "As Christmas approaches, blundering dad Trevor Bingley lands a lucrative gig house-sitting a luxurious London penthouse, only to unexpectedly find himself in charge of a lost baby. Between disastrous diaper changes, accidental lockouts, and escalating slapstick mishaps, he must scramble to keep both the penthouse and the baby safe before the holidays end in total disaster."
+    "overview": "As Christmas approaches, blundering dad Trevor Bingley lands a lucrative gig house-sitting a luxurious London penthouse, only to unexpectedly find himself in charge of a lost baby. Between disastrous diaper changes, accidental lockouts, and escalating slapstick mishaps, he must scramble to keep both the penthouse and the baby safe before the holidays end in total disaster.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Chapter 1", mins: 27 },
+      { id: "ep2", title: "S1 E2 — Chapter 2", mins: 24 },
+      { id: "ep3", title: "S1 E3 — Chapter 3", mins: 27 },
+      { id: "ep4", title: "S1 E4 — Chapter 4", mins: 37 }
+    ]
   },
   {
     "id": "xmas107",
@@ -5507,7 +5713,7 @@ const CATALOG = [
     "mins": 84,
     "audio": "vf",
     "platform": "Prime Video",
-    "poster": "images/American_Housewife_Christmas.jpg",
+    "poster": "https://image.tmdb.org/t/p/original/4fD798kQmsJeUd9zj0WENSA7PRD.jpg",
     "url": "https://www.primevideo.com/region/eu/detail/0NYKD1U69Y1OAG26Q4UQVXKKP3?ref_=atv_sr_fle_c_sr64ce3f_pvsearchresults_1_1",
     "overview": "Marry Me at Christmas (2017) is a Hallmark holiday romance following a small-town bridal boutique owner who is hired to organize a spectacular winter wedding, only to discover the bride's brother is a famous action movie star. As they work closely together to pull off the perfect ceremony, the Hollywood actor finds himself unexpectedly charmed by her grounded life and the magic of the holiday season."
   },
@@ -5613,7 +5819,17 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/u13IRqOMXLZ4G7xrwosgUV8KJAj.jpg",
     "url": "https://www.netflix.com/watch/81074366?trackId=284616272",
-    "overview": "An opinionated, Philadelphia-based patriarch struggles to manage the chaotic stress of the Christmas season while dealing with his strong-willed family and his youngest daughter's new musician boyfriend. This heartwarming and hilarious sitcom explores the trials and tribulations of family dynamics during the most wonderful time of the year."
+    "overview": "An opinionated, Philadelphia-based patriarch struggles to manage the chaotic stress of the Christmas season while dealing with his strong-willed family and his youngest daughter's new musician boyfriend. This heartwarming and hilarious sitcom explores the trials and tribulations of family dynamics during the most wonderful time of the year.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Welcome, Matt", mins: 28 },
+      { id: "ep2", title: "S1 E2 — Harmony", mins: 25 },
+      { id: "ep3", title: "S1 E3 — Interference", mins: 26 },
+      { id: "ep4", title: "S1 E4 — Happy Mall-idays", mins: 25 },
+      { id: "ep5", title: "S1 E5 — Twas the Night Before the 4th Night of Hanukkah", mins: 24 },
+      { id: "ep6", title: "S1 E6 — Merry Ex-Mas", mins: 27 },
+      { id: "ep7", title: "S1 E7 — Christmas Break", mins: 28 },
+      { id: "ep8", title: "S1 E8 — Ring in the New Year", mins: 28 }
+    ]
   },
   {
     "id": "xmas59",
@@ -6185,7 +6401,22 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/74IzFJpapeF25D523atUT8m3Sz8.jpg",
     "url": "https://www.netflix.com/watch/80993967?trackId=284616272&tctx=0%2C2%2C9b4704b6-d6bb-4790-a417-073d845ef20c%2C9b4704b6-d6bb-4790-a417-073d845ef20c%7C%3DeyJwYWdlSWQiOiJhNTA0YTMxZi1kMTcxLTRkZGQtYTZiYy1hZTM3YzI0YTNiNWMvMS8vbmFpbGVkIGl0LzAvMCIsImxvY2FsU2VjdGlvbklkIjoiMiJ9%2C%2C%2C%2C%2C81019894%2CVideo%3A80993967%2CdetailsPageEpisodePlayButton%2Csdp%257C34a99470-eede-11e9-8672-0ec9ba5640be%257Cen",
-    "overview": "Home bakers with a track record of epic kitchen mishaps try to recreate intricate, high-end holiday confections for a cash prize, leading to hilarious and wonderfully chaotic baking disasters. Hosted by Nicole Byer and pastry chef Jacques Torres, this festive spin-off celebrates the joyous spirit of trying your absolute best despite disastrous results."
+    "overview": "Home bakers with a track record of epic kitchen mishaps try to recreate intricate, high-end holiday confections for a cash prize, leading to hilarious and wonderfully chaotic baking disasters. Hosted by Nicole Byer and pastry chef Jacques Torres, this festive spin-off celebrates the joyous spirit of trying your absolute best despite disastrous results.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Jingle Fails", mins: 33 },
+      { id: "ep2", title: "S1 E2 — Winter Blunderland", mins: 34 },
+      { id: "ep3", title: "S1 E3 — You Mitzvah Spot!", mins: 33 },
+      { id: "ep4", title: "S1 E4 — It's a Family A-fail", mins: 33 },
+      { id: "ep5", title: "S1 E5 — Toying Around", mins: 34 },
+      { id: "ep6", title: "S1 E6 — 3...2...1, Ya Done!", mins: 35 },
+      { id: "ep7", title: "S1 E7 — Just Do it Yourself!", mins: 34 },
+      { id: "ep8", title: "S2 E1 — We're Scrooged!", mins: 34 },
+      { id: "ep9", title: "S2 E2 — A Classic Christmess", mins: 32 },
+      { id: "ep10", title: "S2 E3 — Shalo-many Fails!", mins: 31 },
+      { id: "ep11", title: "S2 E4 — It's a Wonderful Life", mins: 31 },
+      { id: "ep12", title: "S2 E5 — One Fail, Two Fail. I Fail, You Fail!", mins: 31 },
+      { id: "ep13", title: "S2 E6 — New Year, New Fails", mins: 31 }
+    ]
   },
   {
     "id": "xmas28",
@@ -6653,7 +6884,12 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/yJYoviuSqnt3wH3djlg4Bd8qfzU.jpg",
     "url": "https://www.netflix.com/watch/81240936?trackId=284616272&tctx=0%2C0%2Cd3fa1ee6-5173-4e50-be5f-92e125bd4b89%2Cd3fa1ee6-5173-4e50-be5f-92e125bd4b89%7C%3DeyJwYWdlSWQiOiJhNTA0YTMxZi1kMTcxLTRkZGQtYTZiYy1hZTM3YzI0YTNiNWMvMS8vb3ZlciBjaC8wLzAiLCJsb2NhbFNlY3Rpb25JZCI6IjIifQ%3D%3D%2C%2C%2C%2C%2C81167683%2CVideo%3A81240936%2CdetailsPageEpisodePlayButton%2Csdp%257Cc908a581-207d-11eb-a275-129c8307a413%257Cen",
-    "overview": "An unsuccessful musician returns to his hometown in Germany for the holidays, only to discover that his family has plenty of surprising news and secrets waiting for him. Surrounded by chaotic festive traditions, he must navigate old tensions and find his place within the family once again."
+    "overview": "An unsuccessful musician returns to his hometown in Germany for the holidays, only to discover that his family has plenty of surprising news and secrets waiting for him. Surrounded by chaotic festive traditions, he must navigate old tensions and find his place within the family once again.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Home is Where the Tree is", mins: 47 },
+      { id: "ep2", title: "S1 E2 — Sausages and Potato Salad", mins: 50 },
+      { id: "ep3", title: "S1 E3 — The Most Wonderful Christmas of the Year", mins: 44 }
+    ]
   },
   {
     "id": "xmas298",
@@ -6783,7 +7019,16 @@ const CATALOG = [
     "platform": "TF1+",
     "poster": "images/Plus_Belle_La_Vie_Christmas.jpg",
     "url": "https://www.tf1.fr/tf1/plus-belle-la-vie/videos/plus-belle-la-vie-encore-plus-belle-du-lundi-9-decembre-2024-episode-230-85874394.html",
-    "overview": "As the festive season arrives in the newly reimagined neighborhood of the Mistral, the beloved residents come together to celebrate Christmas amidst touching personal revelations and unfolding community mysteries. These special winter episodes blend heartwarming local solidarity with suspenseful twists that keep everyone guessing right through the holidays."
+    "overview": "As the festive season arrives in the newly reimagined neighborhood of the Mistral, the beloved residents come together to celebrate Christmas amidst touching personal revelations and unfolding community mysteries. These special winter episodes blend heartwarming local solidarity with suspenseful twists that keep everyone guessing right through the holidays.",
+    episodes: [
+      { id: "e230", title: "Episode 230", mins: 20 },
+      { id: "e231", title: "Episode 231", mins: 20 },
+      { id: "e232", title: "Episode 232", mins: 20 },
+      { id: "e233", title: "Episode 233", mins: 20 },
+      { id: "e234", title: "Episode 234", mins: 20 },
+      { id: "e235", title: "Episode 235", mins: 20 },
+      { id: "e236", title: "Episode 236", mins: 20 }
+    ]
   },
   {
     "id": "xmas517",
@@ -7719,7 +7964,15 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/ljsMCs9tDuEOfm2LGn2Qf1OLKeR.jpg",
     "url": "https://www.netflix.com/watch/81482954?trackId=284616272&tctx=0%2C0%2C9a3dffae-1ca1-4df7-a8f7-5cbf17ca2e5c%2C9a3dffae-1ca1-4df7-a8f7-5cbf17ca2e5c%7C%3DeyJwYWdlSWQiOiI0OTFjMzQ1YS1jM2E0LTQxMGYtODUyMS02ZWQ1NTQ2NjZlYjAvMS8vYSBzdG9ybSAvMC8wIiwibG9jYWxTZWN0aW9uSWQiOiIyIn0%3D%2C%2C%2C%2C%2C81477804%2CVideo%3A81482954%2CdetailsPageEpisodePlayButton%2Csdp%257Caa4577b0-643f-11ed-b5ef-12434bc7e535%257Cen",
-    "overview": "The Norwegian holiday miniseries A Storm for Christmas follows a diverse group of travelers and airport staff who find themselves stranded at Oslo Gardermoen Airport just hours before Christmas due to a massive blizzard. As they are forced to wait out the storm, their intersecting stories unfold to reveal hidden secrets, past heartbreaks, and unexpected moments of festive hope and connection."
+    "overview": "The Norwegian holiday miniseries A Storm for Christmas follows a diverse group of travelers and airport staff who find themselves stranded at Oslo Gardermoen Airport just hours before Christmas due to a massive blizzard. As they are forced to wait out the storm, their intersecting stories unfold to reveal hidden secrets, past heartbreaks, and unexpected moments of festive hope and connection.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Episode 1", mins: 38 },
+      { id: "ep2", title: "S1 E2 — Episode 2", mins: 32 },
+      { id: "ep3", title: "S1 E3 — Episode 3", mins: 31 },
+      { id: "ep4", title: "S1 E4 — Episode 4", mins: 33 },
+      { id: "ep5", title: "S1 E5 — Episode 5", mins: 28 },
+      { id: "ep6", title: "S1 E6 — Episode 6", mins: 37 }
+    ]
   },
   {
     "id": "xmas461",
@@ -7745,7 +7998,21 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/3QRtBtwxSv1dpLBCxGZQhv3sTw8.jpg",
     "url": "https://www.netflix.com/watch/81028334?trackId=284616272&tctx=0%2C0%2C25e28d7f-10dd-4c2c-a0b1-3efe061d34d6%2C25e28d7f-10dd-4c2c-a0b1-3efe061d34d6%7C%3DeyJwYWdlSWQiOiI0OTFjMzQ1YS1jM2E0LTQxMGYtODUyMS02ZWQ1NTQ2NjZlYjAvMS8vc3VnYXIgcnVzaCBjaHJpc3RtYXMvMC8wIiwibG9jYWxTZWN0aW9uSWQiOiIyIn0%3D%2C%2C%2C%2C%2C81094391%2CVideo%3A81028334%2CdetailsPageEpisodePlayButton%2Csdp%257C8fc072c0-13b3-11eb-bfa7-0a999599a10d%257Cen",
-    "overview": "Four talented professional baker teams race against a relentless clock in a high-stakes competition to create jaw-dropping, festive holiday confectioneries. This mouthwatering reality spin-off combines frantic kitchen chaos with delightful seasonal treats judged by a panel of expert pastry chefs."
+    "overview": "Four talented professional baker teams race against a relentless clock in a high-stakes competition to create jaw-dropping, festive holiday confectioneries. This mouthwatering reality spin-off combines frantic kitchen chaos with delightful seasonal treats judged by a panel of expert pastry chefs.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Christmas Spirit", mins: 49 },
+      { id: "ep2", title: "S1 E2 — O Christmas Tree", mins: 49 },
+      { id: "ep3", title: "S1 E3 — Christmas Carols", mins: 49 },
+      { id: "ep4", title: "S1 E4 — The Nutcracker Sweet", mins: 49 },
+      { id: "ep5", title: "S1 E5 — Here Comes Santa Claus", mins: 49 },
+      { id: "ep6", title: "S1 E6 — Winter Wonderland", mins: 48 },
+      { id: "ep7", title: "S2 E1 — A Sugar Rush Christmas", mins: 52 },
+      { id: "ep8", title: "S2 E2 — Christmas Countdown", mins: 51 },
+      { id: "ep9", title: "S2 E3 — Gift Exchange", mins: 52 },
+      { id: "ep10", title: "S2 E4 — North Pole", mins: 51 },
+      { id: "ep11", title: "S2 E5 — Songs of the Season", mins: 52 },
+      { id: "ep12", title: "S2 E6 — Deck the Halls", mins: 51 }
+    ]
   },
   {
     "id": "xmas568",
@@ -7927,7 +8194,12 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://m.media-amazon.com/images/M/MV5BMDc1MTkwYWUtMTM1YS00ZGUwLTliYzctZjFjNTBkNjIzODc1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     "url": "https://www.netflix.com/watch/80996336?trackId=284616272&tctx=0%2C2%2Cdff3cf7b-7f86-4b56-a0d2-f175b5f25f3d%2Cdff3cf7b-7f86-4b56-a0d2-f175b5f25f3d%7C%3DeyJwYWdlSWQiOiI0OTFjMzQ1YS1jM2E0LTQxMGYtODUyMS02ZWQ1NTQ2NjZlYjAvMS8vMyBkYXlzIC8wLzAiLCJsb2NhbFNlY3Rpb25JZCI6IjIifQ%3D%3D%2C%2C%2C%2C%2C80987516%2CVideo%3A80996336%2CdetailsPageEpisodePlayButton%2Csdp%257C2cd675b0-026b-11ea-8dd9-0af231b9590b%257Cen",
-    "overview": "Three Days of Christmas (2019) is a heartfelt Spanish miniseries that follows four sisters as they celebrate Christmas at their family home across three distinct time periods representing different stages of their lives: childhood, adulthood, and their golden years. Each episode unfolds during a single Christmas day, revealing long-kept family secrets, deep-seated tensions, and the enduring bonds that tie the sisters together."
+    "overview": "Three Days of Christmas (2019) is a heartfelt Spanish miniseries that follows four sisters as they celebrate Christmas at their family home across three distinct time periods representing different stages of their lives: childhood, adulthood, and their golden years. Each episode unfolds during a single Christmas day, revealing long-kept family secrets, deep-seated tensions, and the enduring bonds that tie the sisters together.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — Episode 1", mins: 53 },
+      { id: "ep2", title: "S1 E2 — Episode 2", mins: 66 },
+      { id: "ep3", title: "S1 E3 — Episode 3", mins: 55 }
+    ]
   },
   {
     "id": "xmas25",
@@ -8395,7 +8667,15 @@ const CATALOG = [
     "platform": "Netflix",
     "poster": "https://image.tmdb.org/t/p/original/7kvXK5jqFWUslbL8P2CwL49FmOU.jpg",
     "url": "https://www.netflix.com/watch/81671292?trackId=284616272&tctx=0%2C0%2C36204b20-6573-406a-8562-a90e4b81e02a%2C36204b20-6573-406a-8562-a90e4b81e02a%7C%3DeyJwYWdlSWQiOiJhNTA0YTMxZi1kMTcxLTRkZGQtYTZiYy1hZTM3YzI0YTNiNWMvMS8veW8gY2gvMC8wIiwibG9jYWxTZWN0aW9uSWQiOiIyIn0%3D%2C%2C%2C%2C%2C81666766%2CVideo%3A81671292%2CdetailsPageEpisodePlayButton%2Csdp%257Ca967fdb0-88ef-11ee-9c9c-0a91ed68e757%257Cen",
-    "overview": "Sick of being the only single person in her family during the holidays, a thirty-something woman in Cape Town fibs to her relatives that she has a boyfriend and frantically tries to find someone to bring home for Christmas. This hilarious and heartwarming series follows her chaotic, fast-paced dating misadventures as the clock ticks down to the big family dinner."
+    "overview": "Sick of being the only single person in her family during the holidays, a thirty-something woman in Cape Town fibs to her relatives that she has a boyfriend and frantically tries to find someone to bring home for Christmas. This hilarious and heartwarming series follows her chaotic, fast-paced dating misadventures as the clock ticks down to the big family dinner.",
+    episodes: [
+      { id: "ep1", title: "S1 E1 — The Christmas Lie", mins: 34 },
+      { id: "ep2", title: "S1 E2 — Dating", mins: 36 },
+      { id: "ep3", title: "S1 E3 — Something New, Something Old", mins: 31 },
+      { id: "ep4", title: "S1 E4 — Naughty but Nice", mins: 34 },
+      { id: "ep5", title: "S1 E5 — Cut the Cake", mins: 33 },
+      { id: "ep6", title: "S1 E6 — Christmas Wishes", mins: 37 }
+    ]
   },
   {
     "id": "xmas393",
